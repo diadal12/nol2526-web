@@ -8,6 +8,9 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+
+import java.io.BufferedWriter;
+import java.io.FileWriter;
 import java.io.IOException;
 
 /**
@@ -16,6 +19,7 @@ import java.io.IOException;
 //(description = "Log Version 0", urlPatterns = { "/logServlet" })
 public class logServlet extends HttpServlet {
 	private static final long serialVersionUID = 1L;
+	private static final String LOG_FILE_PATH = "/tmp/nol2526.log";
     /**
      * @see HttpServlet#HttpServlet()
      */
@@ -37,7 +41,9 @@ public class logServlet extends HttpServlet {
 		String ip = request.getRemoteAddr();
 		String method = request.getMethod();
 		
-		out.println(now+" "+user+" "+ip+" "+servlet.substring(1)+" "+method);
+		String log = now+" "+user+" "+ip+" "+servlet.substring(1)+" "+method;
+		out.println(log);
+		writeFile(log);
 
 	}
 	
@@ -47,6 +53,14 @@ public class logServlet extends HttpServlet {
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		// TODO Auto-generated method stub
 		doGet(request, response);
+	}
+	
+	private void writeFile(String line) throws IOException {
+		FileWriter fw = new FileWriter(LOG_FILE_PATH, true);
+		BufferedWriter bw = new BufferedWriter(fw);
+		bw.write(line);
+		bw.newLine();
+		bw.close();
 	}
 
 }
