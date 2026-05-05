@@ -11,7 +11,15 @@
     <welcome-file>default.htm</welcome-file>
     <welcome-file>default.xhtml</welcome-file>
   </welcome-file-list>
-  
+
+
+	<context-param>
+		<param-name>logFile</param-name>
+		<param-value>/tmp/nol2526.log</param-value>
+	</context-param>
+
+
+
     <!-- Definición de servlets -->
 	<servlet>
 		<servlet-name>Acceso</servlet-name>
@@ -23,7 +31,6 @@
 		<servlet-class>nol2526.servlets.logServlet</servlet-class>
 	</servlet>
 	
-	
 <!-- Mapeado de servlets -->
 	<servlet-mapping>
 		<servlet-name>Acceso</servlet-name>
@@ -34,6 +41,21 @@
   		<servlet-name>logServlet</servlet-name>
   		<url-pattern>/log</url-pattern>
   	</servlet-mapping>
+  
+  
+  <!-- Definicion de Filtros -->
+	<filter>
+		<filter-name>LogsFilter</filter-name>
+		<filter-class>nol2526.filters.LogsFilter</filter-class>
+	</filter>
+	
+	<!-- Mapeado de filtros -->
+	<filter-mapping>
+		<filter-name>LogsFilter</filter-name>
+		<url-pattern>/*</url-pattern>
+	</filter-mapping>
+  
+  
   
   <login-config>
     <auth-method>FORM</auth-method>
