@@ -251,8 +251,7 @@
             de calificaciones del alumnado y profesorado.
         </p>
         <div class="brand-group">
-            <p>Desarrollo Web 2025/2026</p>
-            <p>Grupo G7 · Ana López · Javier Mora · Sara Ruiz</p>
+            <p>Grupo DEW · Erick Mark · Diego Adsuara · Daniel Soben · Marcos Peralta · Artur Kryvunets © 2026</p>
         </div>
     </div>
 
