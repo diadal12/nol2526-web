@@ -18,8 +18,6 @@
 		<param-value>/tmp/nol2526.log</param-value>
 	</context-param>
 
-
-
     <!-- Definición de servlets -->
 	<servlet>
 		<servlet-name>Acceso</servlet-name>
