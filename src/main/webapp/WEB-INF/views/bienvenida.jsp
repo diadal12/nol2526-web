@@ -1,4 +1,3 @@
-<%@ taglib uri="[http://java.sun.com/jsp/jstl/core](http://java.sun.com/jsp/jstl/core)" prefix="c" %>
 
 <div class="text-center py-5">
     <h1 class="display-4 fw-bold text-primary">Bienvenid@ a Notas OnLine</h1>
