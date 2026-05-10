@@ -51,12 +51,12 @@
   
   
   
-  <login-config>
-    <auth-method>FORM</auth-method>
-    <form-login-config>
-        <form-login-page>/login.jsp</form-login-page>
-        <form-error-page>/login-error.jsp</form-error-page>
-    </form-login-config>
+	<login-config>
+	    <auth-method>FORM</auth-method>
+	    <form-login-config>
+	        <form-login-page>/login.jsp</form-login-page>
+	        <form-error-page>/login-error.jsp</form-error-page>
+	    </form-login-config>
 	</login-config>
 	
 	<!--  Declaración de roles -->
@@ -65,7 +65,7 @@
 	</security-role>
 	
 	<security-role>
-		<role-name>rolprof</role-name>
+		<role-name>rolpro</role-name>
 	</security-role>
 	
 	<!-- Autenticación de alumnos -->
