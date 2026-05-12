@@ -7,7 +7,7 @@
     <title>Acceso denegado — Notas OnLine</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <style>
-        /* ── Variables (idénticas a login.jsp) ── */
+        /* ── Variables  ── */
         :root {
             --nol-dark:    #0f1923;
             --nol-mid:     #1a2a3a;
@@ -26,7 +26,7 @@
             background: var(--nol-dark);
         }
 
-        /* Columna izquierda: marca (idéntica a login.jsp) */
+        /* Columna izquierda: marca  */
         .brand-panel {
             flex: 0 0 42%;
             background: var(--nol-mid);
