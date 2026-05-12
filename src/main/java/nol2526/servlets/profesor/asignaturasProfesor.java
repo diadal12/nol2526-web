@@ -1,4 +1,4 @@
-package nol2526.servlets;
+package nol2526.servlets.profesor;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -6,24 +6,18 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
-import java.io.PrintWriter;
-import jakarta.ws.rs.client.Client;
-import jakarta.ws.rs.client.ClientBuilder;
-import jakarta.ws.rs.client.Entity;
-import jakarta.ws.rs.client.WebTarget;
-import jakarta.ws.rs.core.MediaType;
-import jakarta.ws.rs.core.Response;
-/**
- * Servlet implementation class Acceso
- */
 
-public class Acceso extends HttpServlet {
+/**
+ * Servlet implementation class asignaturasProfesor
+ */
+@WebServlet("/asignaturasProfesor")
+public class asignaturasProfesor extends HttpServlet {
 	private static final long serialVersionUID = 1L;
        
     /**
      * @see HttpServlet#HttpServlet()
      */
-    public Acceso() {
+    public asignaturasProfesor() {
         super();
         // TODO Auto-generated constructor stub
     }

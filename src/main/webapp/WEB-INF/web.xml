@@ -5,10 +5,6 @@
     <welcome-file>bienvenida.jsp</welcome-file>
   </welcome-file-list>
 
-
-
-
-
 	<context-param>
 		<param-name>logFile</param-name>
 		<param-value>/tmp/nol2526.log</param-value>

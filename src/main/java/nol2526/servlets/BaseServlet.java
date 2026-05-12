@@ -49,13 +49,12 @@ public abstract class BaseServlet extends HttpServlet {
     	if(key == null) {
     		String dni = req.getRemoteUser();
     		
-    		String password = "123";
+    		String password = "123456";
     		
     		CentroEducativoService service = new CentroEducativoService();
     		key = service.login(dni, password);
     		session.setAttribute("key", key);
     	}
-    	
     	return key;
     }
 }
