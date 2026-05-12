@@ -19,11 +19,15 @@ public class CentroEducativoService {
 	public String login(String dni, String password) {
 		Client client = ClientBuilder.newClient();
 		
+		//concatena la dir base con la dir final
 		WebTarget target = client.target(BASE_URL).path("/login");
 		
 		Usuario body = new Usuario(dni,password);
+		// la API solo acepta JSON
 		String jsonBody = gson.toJson(body);
 		
+		// envia mediante post el cuerpo usando JSON con MediaType.APPLICATION_SON) y avisa que espera recibir
+		// un texto plano
 		Response response = target.request(MediaType.TEXT_PLAIN).post(Entity.entity(jsonBody, MediaType.APPLICATION_JSON));
 		
 		if(response.getStatus() != 200) {
