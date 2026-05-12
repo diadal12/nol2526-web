@@ -251,7 +251,7 @@
             de calificaciones del alumnado y profesorado.
         </p>
         <div class="brand-group">
-            <p>Grupo DEW · Erick Mark · Diego Adsuara · Daniel Soben · Marcos Peralta · Artur Kryvunets © 2026</p>
+            <p>Grupo DEW · Erick Mark · Diego Adsuara · Daniel Soben · Marcos Peralta · Helen Doval · Artur Kryvunets © 2026</p>
         </div>
     </div>
 
