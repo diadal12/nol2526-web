@@ -21,6 +21,15 @@
 		<servlet-class>nol2526.servlets.logServlet</servlet-class>
 	</servlet>
 	
+	<servlet>
+		<servlet-name>asignaturasAlumno</servlet-name>
+		<servlet-class>nol2526.servlets.alumno.asignaturasAlumno</servlet-class>
+	</servlet>
+	
+	<servlet>
+		<servlet-name>prueba2</servlet-name>
+		<servlet-class>nol2526.servlets.alumno.prueba</servlet-class>
+	</servlet>
 <!-- Mapeado de servlets -->
 	<servlet-mapping>
 		<servlet-name>Acceso</servlet-name>
@@ -31,6 +40,16 @@
   		<servlet-name>logServlet</servlet-name>
   		<url-pattern>/log</url-pattern>
   	</servlet-mapping>
+  	
+  	<servlet-mapping>
+		<servlet-name>asignaturasAlumno</servlet-name>
+		<url-pattern>/alumno/asignaturas</url-pattern>
+	</servlet-mapping>
+	
+	<servlet-mapping>
+		<servlet-name>prueba2</servlet-name>
+		<url-pattern>/alumno/prueba2</url-pattern>
+	</servlet-mapping>
   
   
   <!-- Definicion de Filtros -->

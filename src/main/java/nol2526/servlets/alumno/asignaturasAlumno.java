@@ -36,36 +36,11 @@ public class asignaturasAlumno extends BaseServlet {
 
         // 3. Petición a CentroEducativo usando JERSEY
         // La URL debe incluir el key en el query string independientemente del método [5]
-        Client client = ClientBuilder.newClient();
-        String urlDestino = "http://localhost:9090/CentroEducativo/alumnos/" + dni + "/asignaturas";
-        
-        WebTarget target = client.target(urlDestino).queryParam("key", key);
-        
-        // Hacemos un GET solicitando application/json [6]
-        Response apiResponse = target.request(MediaType.APPLICATION_JSON).get();
-
-        // Si la respuesta es exitosa (código 200)
-        if (apiResponse.getStatus() == 200) {
-            
-            // Extraemos el JSON devuelto en formato de texto
-            String jsonResult = apiResponse.readEntity(String.class);
-
-            // 4. Transformar JSON a Java usando GSON
-            Gson gson = new Gson();
-            // Como recibimos una lista de asignaturas, usamos TypeToken de Gson
-            Type listType = new TypeToken<ArrayList<Asignatura>>(){}.getType();
-            List<Asignatura> listaAsignaturas = gson.fromJson(jsonResult, listType);
-
+        List<Asignatura> listaAsignaturas = service.getAsignaturasAlumno(key, dni);
             // 5. Enviar los datos a la Vista
             request.setAttribute("asignaturas", listaAsignaturas);
-            request.getRequestDispatcher("/alumno/listaAsignaturas.jsp").forward(request, response);
-            
-        } else {
-            // Manejo de errores si la API falla
-            response.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "Error al conectar con la base de datos");
-        }
+            request.getRequestDispatcher("/alumno/lista-asignaturas.jsp").forward(request, response);
+           
         
-        // Cerramos el cliente Jersey por limpieza
-        client.close();
     }
 }

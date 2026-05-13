@@ -25,7 +25,7 @@ import java.io.IOException;
 @WebServlet("/BaseServlet")
 public abstract class BaseServlet extends HttpServlet {
 	private static final long serialVersionUID = 1L;
-       
+	protected static final CentroEducativoService service = new CentroEducativoService();
     /**
      * @see HttpServlet#HttpServlet()
      */
@@ -94,10 +94,10 @@ public abstract class BaseServlet extends HttpServlet {
     		
     		// Si un user no esta en el diccionario nos ahorramos la excepcion
     		if(password==null) {
-    			throw new RuntimeException("El usuario " + dni + " no está registrado en el vector de usuarios")
+    			throw new RuntimeException("El usuario " + dni + " no está registrado en el vector de usuarios");
     		}
     		
-    		CentroEducativoService service = new CentroEducativoService();
+
     		key = service.login(dni, password);
     		session.setAttribute("key", key);
     	}
