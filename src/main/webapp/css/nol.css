@@ -1,0 +1,776 @@
+/* ============================================================
+   nol.css — Estilos globales de Notas OnLine
+   Requiere Bootstrap 5.3+ cargado antes que este archivo.
+   ============================================================ */
+
+/* ── Variables ─────────────────────────────────────────────── */
+:root {
+    --nol-dark:    #0f1923;
+    --nol-mid:     #1a2a3a;
+    --nol-accent:  #2d7dd2;
+    --nol-accent2: #1a5fa0;
+    --nol-light:   #e8f0f8;
+    --nol-muted:   #6b8099;
+}
+
+
+/* ── Tipografía ─────────────────────────────────────────────── */
+.nol-title {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--nol-accent);
+    margin-bottom: 0.5rem;
+}
+
+.nol-page-title {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    font-size: 1.9rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 0.35rem;
+}
+
+.nol-lead {
+    font-size: 0.95rem;
+    color: var(--nol-muted);
+    font-family: 'Helvetica Neue', sans-serif;
+    font-style: italic;
+}
+
+.nol-page-meta {
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 0.82rem;
+    color: var(--nol-muted);
+}
+
+
+/* ── Divisor ────────────────────────────────────────────────── */
+.nol-divider {
+    width: 36px;
+    height: 2px;
+    background: var(--nol-accent);
+    margin: 1.6rem auto;
+}
+
+.nol-divider-left {
+    width: 36px;
+    height: 2px;
+    background: var(--nol-accent);
+    margin: 1.2rem 0 1.6rem;
+}
+
+
+/* ── Badge ──────────────────────────────────────────────────── */
+.badge-nol {
+    background: rgba(45, 125, 210, 0.18);
+    color: var(--nol-accent);
+    border: 1px solid rgba(45, 125, 210, 0.3);
+    border-radius: 4px;
+    font-size: 0.72rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 0.25em 0.55em;
+    font-family: 'Helvetica Neue', sans-serif;
+    font-weight: 600;
+}
+
+
+/* ── Card ───────────────────────────────────────────────────── */
+.nol-card {
+    background: var(--nol-mid);
+    border: 1px solid rgba(45, 125, 210, 0.18);
+    border-radius: 10px;
+    padding: 2rem 1.75rem;
+    height: 100%;
+    transition: border-color 0.2s, transform 0.2s;
+}
+
+.nol-card:hover {
+    border-color: rgba(45, 125, 210, 0.5);
+    transform: translateY(-3px);
+}
+
+.nol-card h5 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #ffffff;
+    font-family: 'Helvetica Neue', sans-serif;
+    margin-bottom: 0.4rem;
+}
+
+.nol-card p {
+    font-size: 0.8rem;
+    color: var(--nol-muted);
+    font-family: 'Helvetica Neue', sans-serif;
+    line-height: 1.55;
+}
+
+/* Card centrada (para tarjetas de datos numéricos) */
+.nol-card-center {
+    text-align: center;
+}
+
+.nol-card .nol-card-label {
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--nol-muted);
+    margin-bottom: 0.75rem;
+}
+
+.nol-card .nol-card-value {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    font-size: 3rem;
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+}
+
+.nol-card .nol-card-sub {
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 0.78rem;
+    margin-bottom: 0;
+}
+
+
+/* ── Colores semánticos para valores ────────────────────────── */
+.nol-value-success { color: #4caf87; }
+.nol-value-danger  { color: #e05a5a; }
+.nol-value-muted   { color: var(--nol-muted); }
+.nol-value-accent  { color: var(--nol-accent); }
+
+.nol-sub-success   { color: #4caf87; }
+.nol-sub-danger    { color: #e05a5a; }
+.nol-sub-muted     { color: var(--nol-muted); }
+
+
+/* ── Barra de progreso ──────────────────────────────────────── */
+.nol-progress-wrap {
+    background: var(--nol-mid);
+    border: 1px solid rgba(45, 125, 210, 0.18);
+    border-radius: 10px;
+    padding: 1.5rem 1.75rem;
+    margin-bottom: 1.5rem;
+}
+
+.nol-progress-header {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 0.75rem;
+    color: var(--nol-muted);
+    margin-bottom: 0.6rem;
+}
+
+.nol-progress-header strong {
+    color: #ffffff;
+}
+
+.nol-progress {
+    height: 8px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.07);
+    overflow: hidden;
+}
+
+.nol-progress-bar {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 0.6s ease;
+}
+
+.nol-progress-bar-success { background: #4caf87; }
+.nol-progress-bar-danger  { background: #e05a5a; }
+
+.nol-progress-mid-label {
+    text-align: center;
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 0.68rem;
+    color: var(--nol-muted);
+    margin-top: 0.4rem;
+}
+
+
+/* ── Card de información (con cabecera) ─────────────────────── */
+.nol-info-card {
+    background: var(--nol-mid);
+    border: 1px solid rgba(45, 125, 210, 0.18);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+}
+
+.nol-info-card-header {
+    padding: 0.9rem 1.75rem;
+    border-bottom: 1px solid rgba(45, 125, 210, 0.12);
+}
+
+.nol-info-card-header h5 {
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--nol-muted);
+    margin: 0;
+    font-weight: 600;
+}
+
+.nol-info-card-body {
+    padding: 1.25rem 1.75rem;
+}
+
+
+/* ── Lista de definición ────────────────────────────────────── */
+.nol-dl {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    row-gap: 0.75rem;
+    margin: 0;
+}
+
+.nol-dl dt {
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 0.78rem;
+    color: var(--nol-muted);
+    font-weight: 400;
+    align-self: center;
+}
+
+.nol-dl dd {
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 0.88rem;
+    color: #ffffff;
+    margin: 0;
+    align-self: center;
+}
+
+.nol-dl dd code {
+    background: rgba(45, 125, 210, 0.12);
+    color: var(--nol-accent);
+    border-radius: 4px;
+    padding: 0.15em 0.45em;
+    font-size: 0.82rem;
+}
+
+
+/* ── Breadcrumb ─────────────────────────────────────────────── */
+.breadcrumb {
+    background: transparent;
+    padding: 0;
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 0.8rem;
+}
+
+.breadcrumb-item a {
+    color: var(--nol-accent);
+    text-decoration: none;
+}
+
+.breadcrumb-item a:hover {
+    color: var(--nol-light);
+}
+
+.breadcrumb-item.active,
+.breadcrumb-item + .breadcrumb-item::before {
+    color: var(--nol-muted);
+}
+
+
+/* ── Botones ────────────────────────────────────────────────── */
+.btn-nol-primary {
+    display: inline-block;
+    padding: 0.6rem 1.25rem;
+    background: var(--nol-accent);
+    border: none;
+    border-radius: 6px;
+    color: #ffffff;
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-align: center;
+    text-decoration: none;
+    font-family: 'Helvetica Neue', sans-serif;
+    transition: background 0.18s;
+    cursor: pointer;
+}
+
+.btn-nol-primary:hover {
+    background: var(--nol-accent2);
+    color: #fff;
+}
+
+/* Variante de bloque completo (para cards de bienvenida) */
+.btn-nol-primary-block {
+    display: block;
+    width: 100%;
+    padding: 0.65rem;
+}
+
+.btn-nol-outline {
+    display: inline-block;
+    padding: 0.6rem 1.25rem;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 6px;
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-align: center;
+    text-decoration: none;
+    font-family: 'Helvetica Neue', sans-serif;
+    transition: all 0.18s;
+    cursor: pointer;
+}
+
+.btn-nol-outline:hover {
+    border-color: rgba(45, 125, 210, 0.5);
+    color: #fff;
+}
+
+/* Variante de bloque completo (para cards de bienvenida) */
+.btn-nol-outline-block {
+    display: block;
+    width: 100%;
+    padding: 0.65rem;
+}
+
+
+/* ── Sección de bienvenida ──────────────────────────────────── */
+.bienvenida-wrap {
+    text-align: center;
+    padding: 3rem 1.5rem;
+    font-family: 'Georgia', 'Times New Roman', serif;
+    color: #ffffff;
+}
+
+.bienvenida-wrap h1 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--nol-accent);
+    margin-bottom: 0.5rem;
+}
+
+.bienvenida-wrap .lead {
+    font-size: 0.95rem;
+    color: var(--nol-muted);
+    font-family: 'Helvetica Neue', sans-serif;
+    font-style: italic;
+}
+
+.bienvenida-divider {
+    width: 36px;
+    height: 2px;
+    background: var(--nol-accent);
+    margin: 1.6rem auto;
+}
+
+
+/* ── Layout de pantalla completa (login / error) ────────────── */
+html, body { height: 100%; margin: 0; }
+body {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    display: flex;
+    min-height: 100vh;
+    background: var(--nol-dark);
+}
+
+
+/* ── Panel de marca (columna izquierda) ─────────────────────── */
+.brand-panel {
+    flex: 0 0 42%;
+    background: var(--nol-mid);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 3rem 3.5rem;
+    border-right: 1px solid rgba(45, 125, 210, 0.25);
+    position: relative;
+    overflow: hidden;
+}
+
+.brand-panel::before {
+    content: '';
+    position: absolute;
+    top: -80px; left: -80px;
+    width: 320px; height: 320px;
+    border-radius: 50%;
+    border: 1px solid rgba(45, 125, 210, 0.12);
+}
+
+.brand-panel::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; right: -60px;
+    width: 240px; height: 240px;
+    border-radius: 50%;
+    border: 1px solid rgba(45, 125, 210, 0.08);
+}
+
+.brand-logo {
+    font-size: 3.2rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+    line-height: 1;
+    margin-bottom: 0.4rem;
+    font-family: 'Georgia', 'Times New Roman', serif;
+}
+
+.brand-logo span { color: var(--nol-accent); }
+
+.brand-tagline {
+    font-size: 0.95rem;
+    color: var(--nol-muted);
+    font-style: italic;
+    margin-bottom: 2.5rem;
+    font-family: 'Georgia', serif;
+}
+
+.brand-divider {
+    width: 36px;
+    height: 2px;
+    background: var(--nol-accent);
+    margin-bottom: 2rem;
+}
+
+.brand-desc {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.45);
+    line-height: 1.7;
+    font-family: 'Helvetica Neue', sans-serif;
+    max-width: 280px;
+}
+
+.brand-group {
+    margin-top: auto;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.brand-group p {
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.25);
+    margin: 0;
+    font-family: 'Helvetica Neue', sans-serif;
+    letter-spacing: 0.03em;
+}
+
+
+/* ── Panel de formulario (columna derecha) ──────────────────── */
+.form-panel {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    background: var(--nol-dark);
+}
+
+.form-box {
+    width: 100%;
+    max-width: 380px;
+}
+
+.form-title {
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: #ffffff;
+    margin-bottom: 0.3rem;
+    font-family: 'Georgia', serif;
+}
+
+.form-subtitle {
+    font-size: 0.82rem;
+    color: var(--nol-muted);
+    margin-bottom: 2rem;
+    font-family: 'Helvetica Neue', sans-serif;
+    line-height: 1.5;
+}
+
+
+/* ── Selector de rol ────────────────────────────────────────── */
+.role-selector {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 1.6rem;
+}
+
+.role-btn {
+    padding: 0.7rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.45);
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    font-family: 'Helvetica Neue', sans-serif;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.role-btn:hover {
+    border-color: rgba(45, 125, 210, 0.4);
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.role-btn.active {
+    border-color: var(--nol-accent);
+    background: rgba(45, 125, 210, 0.12);
+    color: #ffffff;
+}
+
+
+/* ── Campos de formulario ───────────────────────────────────── */
+.field-label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--nol-muted);
+    display: block;
+    margin-bottom: 0.4rem;
+    font-family: 'Helvetica Neue', sans-serif;
+}
+
+.nol-input {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 6px;
+    padding: 0.65rem 0.85rem;
+    color: #ffffff;
+    font-size: 0.9rem;
+    font-family: 'Courier New', monospace;
+    transition: border-color 0.18s;
+    outline: none;
+    margin-bottom: 1.2rem;
+}
+
+.nol-input::placeholder { color: rgba(255, 255, 255, 0.2); }
+
+.nol-input:focus {
+    border-color: var(--nol-accent);
+    background: rgba(45, 125, 210, 0.06);
+}
+
+
+/* ── Botón de login ─────────────────────────────────────────── */
+.btn-login {
+    width: 100%;
+    padding: 0.75rem;
+    background: var(--nol-accent);
+    border: none;
+    border-radius: 6px;
+    color: #ffffff;
+    font-size: 0.85rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.18s;
+    font-family: 'Helvetica Neue', sans-serif;
+    margin-top: 0.4rem;
+    text-decoration: none;
+    display: block;
+    text-align: center;
+}
+
+.btn-login:hover {
+    background: var(--nol-accent2);
+    color: #ffffff;
+}
+
+
+/* ── Enlace de vuelta ───────────────────────────────────────── */
+.back-link {
+    display: block;
+    text-align: center;
+    margin-top: 1.4rem;
+    font-size: 0.8rem;
+    color: var(--nol-muted);
+    text-decoration: none;
+    font-family: 'Helvetica Neue', sans-serif;
+    transition: color 0.15s;
+}
+
+.back-link:hover { color: rgba(255, 255, 255, 0.6); }
+
+
+/* ── Alerta de error ────────────────────────────────────────── */
+.alert-error {
+    background: rgba(192, 57, 43, 0.12);
+    border: 1px solid rgba(192, 57, 43, 0.3);
+    border-radius: 6px;
+    padding: 0.8rem 1rem;
+    font-size: 0.82rem;
+    color: #e88;
+    margin-bottom: 1.6rem;
+    font-family: 'Helvetica Neue', sans-serif;
+    line-height: 1.5;
+}
+
+
+/* ── Icono de error (login-error) ───────────────────────────── */
+.error-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: rgba(192, 57, 43, 0.12);
+    border: 1px solid rgba(192, 57, 43, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+}
+
+.error-icon svg {
+    width: 24px;
+    height: 24px;
+    stroke: #e88;
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+
+/* ── Responsive ─────────────────────────────────────────────── */
+@media (max-width: 640px) {
+    body { flex-direction: column; }
+
+    .brand-panel {
+        flex: none;
+        padding: 2rem;
+        border-right: none;
+        border-bottom: 1px solid rgba(45, 125, 210, 0.2);
+    }
+
+    .brand-logo { font-size: 2.2rem; }
+    .brand-group { display: none; }
+}
+
+
+/* ── Certificado ────────────────────────────────────────────── */
+.certificate-wrapper {
+    max-width: 980px;
+    margin: 3rem auto;
+}
+
+.certificate-card {
+    background: var(--nol-mid);
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+.certificate-header {
+    background: linear-gradient(135deg, var(--nol-accent), var(--nol-accent2));
+    padding: 2rem;
+}
+
+.certificate-title {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: .25rem;
+    color: #ffffff;
+}
+
+.certificate-subtitle {
+    color: rgba(255, 255, 255, 0.8);
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 0.9rem;
+    margin-bottom: 0;
+}
+
+.certificate-body { padding: 2rem; }
+
+.student-photo {
+    width: 110px;
+    height: 130px;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 3px solid rgba(255, 255, 255, 0.25);
+    background: white;
+}
+
+.info-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 12px;
+    padding: 1.25rem;
+    height: 100%;
+}
+
+.info-label {
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: .78rem;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    color: var(--nol-muted);
+    margin-bottom: .3rem;
+}
+
+.info-value {
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: white;
+}
+
+.table-custom {
+    margin-top: 2rem;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.table-custom thead { background: rgba(45, 125, 210, 0.18); }
+
+.table-custom thead th {
+    color: white;
+    border: none;
+    text-transform: uppercase;
+    font-size: .82rem;
+    letter-spacing: .05em;
+    padding: 1rem;
+    font-family: 'Helvetica Neue', sans-serif;
+}
+
+.table-custom tbody td {
+    background: transparent;
+    color: var(--nol-light);
+    border-color: rgba(255, 255, 255, 0.06);
+    padding: 1rem;
+    vertical-align: middle;
+    font-family: 'Helvetica Neue', sans-serif;
+}
+
+.table-custom tbody tr:hover td { background: rgba(255, 255, 255, 0.03); }
+
+.badge-grade {
+    padding: .55rem .85rem;
+    border-radius: 999px;
+    font-weight: 700;
+    min-width: 72px;
+    display: inline-block;
+    text-align: center;
+}
+
+.grade-pass { background: rgba(25, 135, 84, 0.15);  color: #75d7a4; }
+.grade-fail { background: rgba(220, 53, 69, 0.15);  color: #ff8d9b; }
+
+
+/* ── Print ──────────────────────────────────────────────────── */
+@media print {
+    body { background: white !important; color: black !important; }
+    .certificate-card { box-shadow: none; border: none; }
+    .no-print { display: none !important; }
+    .table-custom tbody td,
+    .info-value,
+    .certificate-subtitle { color: black !important; }
+}
