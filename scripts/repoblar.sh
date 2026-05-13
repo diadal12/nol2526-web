@@ -82,32 +82,60 @@ curl -s -X POST -H "content-type: application/json" \
 curl -s -X POST -H "content-type: application/json" \
     -d '{"acronimo": "IAP"}' \
     "$URL_BASE/alumnos/11223344Y/asignaturas?key=$KEY" -c cucu -b cucu > /dev/null
+    
+ ### Matriculamos a Neo Matrix (55667788Z) en las nuevas asignaturas de los profesores
+curl -s -X POST -H "content-type: application/json" -d '{"acronimo": "ISW"}' "$URL_BASE/alumnos/55667788Z/asignaturas?key=$KEY" -c cucu -b cucu > /dev/null
+curl -s -X POST -H "content-type: application/json" -d '{"acronimo": "BDW"}' "$URL_BASE/alumnos/55667788Z/asignaturas?key=$KEY" -c cucu -b cucu > /dev/null
+curl -s -X POST -H "content-type: application/json" -d '{"acronimo": "SSW"}' "$URL_BASE/alumnos/55667788Z/asignaturas?key=$KEY" -c cucu -b cucu > /dev/null
 
 echo "   - Alumnos matriculados con éxito."
 
 
-# ---------------------------------------------------------
-# 5. NUEVAS ASIGNATURAS Y PROFESORES
-# ---------------------------------------------------------
+### ---------------------------------------------------------
+### 5. NUEVAS ASIGNATURAS Y PROFESORES
+### ---------------------------------------------------------
 echo "Creando nuevas asignaturas y personal docente..."
 
-# Crear la asignatura ISW (Ingeniería de Software Web, por ejemplo)
+# 1. Crear las Asignaturas (ISW, BDW, SSW)
 curl -s -X POST -H "content-type: application/json" \
-    -d '{"acronimo": "ISW", "nombre": "Ingeniería de Software Web", "curso": 4, "cuatrimestre": "B", "creditos": 6.0}' \
-    "$URL_BASE/asignaturas?key=$KEY" -c cucu -b cucu > /dev/null
-echo "   - Asignatura ISW creada."
+-d '{"acronimo": "ISW", "nombre": "Ingeniería de Software Web", "curso": 4, "cuatrimestre": "B", "creditos": 6.0}' \
+"$URL_BASE/asignaturas?key=$KEY" -c cucu -b cucu > /dev/null
 
-# Crear un profesor nuevo (usando la estructura de datos que vimos para los usuarios)
 curl -s -X POST -H "content-type: application/json" \
-    -d '{"apellidos": "López", "dni": "99887766P", "nombre": "Carlos", "password": "123"}' \
-    "$URL_BASE/profesores?key=$KEY" -c cucu -b cucu > /dev/null
-echo "   - Profesor Carlos López (99887766P) añadido."
+-d '{"acronimo": "BDW", "nombre": "Bases de Datos Web", "curso": 4, "cuatrimestre": "A", "creditos": 6.0}' \
+"$URL_BASE/asignaturas?key=$KEY" -c cucu -b cucu > /dev/null
+
+curl -s -X POST -H "content-type: application/json" \
+-d '{"acronimo": "SSW", "nombre": "Seguridad en Software Web", "curso": 4, "cuatrimestre": "B", "creditos": 4.5}' \
+"$URL_BASE/asignaturas?key=$KEY" -c cucu -b cucu > /dev/null
+echo "   - Asignaturas ISW, BDW y SSW creadas."
+
+# 2. Crear los 3 Profesores
+curl -s -X POST -H "content-type: application/json" \
+-d '{"apellidos": "López", "dni": "99887766P", "nombre": "Carlos", "password": "123"}' \
+"$URL_BASE/profesores?key=$KEY" -c cucu -b cucu > /dev/null
+
+curl -s -X POST -H "content-type: application/json" \
+-d '{"apellidos": "Martínez", "dni": "88776655M", "nombre": "Ana", "password": "123"}' \
+"$URL_BASE/profesores?key=$KEY" -c cucu -b cucu > /dev/null
+
+curl -s -X POST -H "content-type: application/json" \
+-d '{"apellidos": "Gómez", "dni": "77665544G", "nombre": "David", "password": "123"}' \
+"$URL_BASE/profesores?key=$KEY" -c cucu -b cucu > /dev/null
+echo "   - 3 Profesores creados (Carlos, Ana, David)."
+
+# 3. Vincular los profesores a las asignaturas que impartirán
+curl -s -X POST -H "content-type: application/json" -d '{"acronimo": "ISW"}' "$URL_BASE/profesores/99887766P/asignaturas?key=$KEY" -c cucu -b cucu > /dev/null
+curl -s -X POST -H "content-type: application/json" -d '{"acronimo": "BDW"}' "$URL_BASE/profesores/88776655M/asignaturas?key=$KEY" -c cucu -b cucu > /dev/null
+curl -s -X POST -H "content-type: application/json" -d '{"acronimo": "SSW"}' "$URL_BASE/profesores/77665544G/asignaturas?key=$KEY" -c cucu -b cucu > /dev/null
+echo "   - Profesores asignados a sus respectivas asignaturas."
 
 
-# ---------------------------------------------------------
+#---------------------------------------------------------
 # 6. CALIFICACIONES
 # ---------------------------------------------------------
 # Asignar un 8.5 a John Wick (33445566X) en la asignatura DEW
+
 curl -s -X PUT -H "content-type: application/json" \
     -d '8.5' \
     "$URL_BASE/alumnos/33445566X/asignaturas/DEW?key=$KEY" -c cucu -b cucu > /dev/null
@@ -116,6 +144,11 @@ curl -s -X PUT -H "content-type: application/json" \
 curl -s -X PUT -H "content-type: application/json" \
     -d '4.0' \
     "$URL_BASE/alumnos/11223344Y/asignaturas/IAP?key=$KEY" -c cucu -b cucu > /dev/null
+    
+ ### Asignar un 6.5 a Neo Matrix (55667788Z) en ISW (Evaluado por el profesor Carlos López)
+curl -s -X PUT -H "content-type: application/json" \
+-d '6.5' \
+"$URL_BASE/alumnos/55667788Z/asignaturas/ISW?key=$KEY" -c cucu -b cucu > /dev/null
 
 echo "   - Calificaciones registradas correctamente."
 echo "---------------------------------------------------------"
