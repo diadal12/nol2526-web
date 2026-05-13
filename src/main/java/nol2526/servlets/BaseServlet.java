@@ -22,10 +22,8 @@ import java.io.IOException;
 /**
  * Servlet implementation class BaseServlet
  */
-@WebServlet("/BaseServlet")
 public abstract class BaseServlet extends HttpServlet {
 	private static final long serialVersionUID = 1L;
-	protected static final CentroEducativoService service = new CentroEducativoService();
     /**
      * @see HttpServlet#HttpServlet()
      */
@@ -81,7 +79,15 @@ public abstract class BaseServlet extends HttpServlet {
     protected String getKey(HttpServletRequest req) {
     	
     	HttpSession session = req.getSession();
+    	
     	String key = (String) session.getAttribute("key");
+    	CentroEducativoService service = (CentroEducativoService) session.getAttribute("service");
+    	
+    	if(service==null) {
+    		service = new CentroEducativoService();
+    		
+    		session.setAttribute("service", service);
+    	}
     	
     	if(key == null) {
     		// Obtenemos la identidad validada por Tomcat
@@ -99,14 +105,21 @@ public abstract class BaseServlet extends HttpServlet {
     		
 
     		key = service.login(dni, password);
-    		String cookie = service.getCookie();
+
+    		
     		session.setAttribute("key", key);
-    		session.setAttribute("cookie", cookie);
-    	}
-    	else {
-    		service.setCookie((String) session.getAttribute("cookie"));
     	}
     	
     	return key;
+    }
+    
+    protected CentroEducativoService getService(HttpServletRequest req) {
+    	
+    	HttpSession session = req.getSession();
+    	
+        CentroEducativoService service = (CentroEducativoService) session.getAttribute("service");
+
+        return service;
+
     }
 }

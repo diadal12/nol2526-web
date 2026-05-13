@@ -28,7 +28,7 @@
 	
 	<servlet>
 		<servlet-name>prueba2</servlet-name>
-		<servlet-class>nol2526.servlets.alumno.prueba</servlet-class>
+		<servlet-class>nol2526.servlets.alumno.prueba2</servlet-class>
 	</servlet>
 <!-- Mapeado de servlets -->
 	<servlet-mapping>

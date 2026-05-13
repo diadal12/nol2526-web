@@ -2,6 +2,8 @@ package nol2526.services;
 
 
 import java.lang.reflect.Type;
+import java.net.CookieManager;
+import java.net.CookiePolicy;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -21,12 +23,24 @@ public class CentroEducativoService {
 
 	private static final String BASE_URL = "http://localhost:9090/CentroEducativo";
 	private static Gson gson = new Gson();
+	private Client client;
 	
-	
-	private String cookieSession;
+	public CentroEducativoService() {
+
+		CookieManager cookieManager = new CookieManager();
+		cookieManager.setCookiePolicy(CookiePolicy.ACCEPT_ALL);
+
+		client = ClientBuilder.newBuilder()
+            .register(new org.glassfish.jersey.client.ClientConfig())
+            .build();
+
+		java.net.CookieHandler.setDefault(cookieManager);
+
+
+	}
 	
 	public String login(String dni, String password) {
-		Client client = ClientBuilder.newClient();
+		
 		
 		//concatena la dir base con la dir final
 		WebTarget target = client.target(BASE_URL).path("/login");
@@ -44,18 +58,17 @@ public class CentroEducativoService {
 			throw new RuntimeException("Error en login CentroEducativo. HTTP " + response.getStatus());
 		}
 		
-		this.cookieSession = response.getHeaderString("Set-Cookie");
 		String key = response.readEntity(String.class);
-		client.close();
 		return key;
 	}
 	
 	public List<Asignatura> getAsignaturasAlumno(String key, String dni){
+		
         Client client = ClientBuilder.newClient();
         WebTarget target = client.target(BASE_URL).path("/alumnos/"+dni+"/asignaturas").queryParam("key", key);
         
         // Hacemos un GET solicitando application/json [6]
-        Response apiResponse = target.request(MediaType.APPLICATION_JSON).header("Cookie", cookieSession).get();
+        Response apiResponse = target.request(MediaType.APPLICATION_JSON).get();
         
 		if (apiResponse.getStatus() != 200) {
 		    String error = apiResponse.readEntity(String.class);
@@ -74,15 +87,11 @@ public class CentroEducativoService {
 
         
         // Cerramos el cliente Jersey por limpieza
-        client.close();
         return listaAsignaturas;
 	}
 	
-	public String getCookie() {
-		return cookieSession;
-	}
-	public void setCookie(String cookie) {
-		this.cookieSession = cookie;
+	public void close() {
+		client.close();
 	}
 	
 	

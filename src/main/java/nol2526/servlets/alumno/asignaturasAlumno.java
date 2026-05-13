@@ -11,6 +11,7 @@ import jakarta.ws.rs.core.Response;
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
 import nol2526.model.Asignatura;
+import nol2526.services.CentroEducativoService;
 import nol2526.servlets.BaseServlet;
 
 import java.io.IOException;
@@ -33,7 +34,9 @@ public class asignaturasAlumno extends BaseServlet {
         // 2. Obtenemos el DNI y la llave de sesión usando vuestro BaseServlet
         String dni = getRemoteUser(request);
         String key = getKey(request);
-
+        CentroEducativoService service = getService(request);
+        
+        
         // 3. Petición a CentroEducativo usando JERSEY
         // La URL debe incluir el key en el query string independientemente del método [5]
         List<Asignatura> listaAsignaturas = service.getAsignaturasAlumno(key, dni);

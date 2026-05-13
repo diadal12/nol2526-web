@@ -24,9 +24,6 @@ public class Acceso extends HttpServlet {
     private static final long serialVersionUID = 1L;
 
     // ── Zonas protegidas ──────────────────────────────────────────────────────
-    private static final String ZONA_ALUMNO   = "/WEB-INF/jsp/alu/certificado.jsp";
-    private static final String ZONA_PROFESOR = "/WEB-INF/jsp/prof/lista-alumnos.jsp";
-    private static final String LOGIN_PAGE    = "login.jsp";
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp)
