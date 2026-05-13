@@ -99,8 +99,14 @@ public abstract class BaseServlet extends HttpServlet {
     		
 
     		key = service.login(dni, password);
+    		String cookie = service.getCookie();
     		session.setAttribute("key", key);
+    		session.setAttribute("cookie", cookie);
     	}
+    	else {
+    		service.setCookie((String) session.getAttribute("cookie"));
+    	}
+    	
     	return key;
     }
 }

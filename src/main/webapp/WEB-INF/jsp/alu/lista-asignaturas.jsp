@@ -1,4 +1,4 @@
-<%@ taglib uri="jakarta.tags.core" prefix="c"%>
+<%@ page contentType="text/html;charset=UTF-8" language="java" %>
 
 <div class="mb-4">
   <h2 class="fw-bold">Mis Asignaturas</h2>

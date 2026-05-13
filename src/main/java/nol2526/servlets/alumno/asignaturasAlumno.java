@@ -39,7 +39,7 @@ public class asignaturasAlumno extends BaseServlet {
         List<Asignatura> listaAsignaturas = service.getAsignaturasAlumno(key, dni);
             // 5. Enviar los datos a la Vista
             request.setAttribute("asignaturas", listaAsignaturas);
-            request.getRequestDispatcher("/alumno/lista-asignaturas.jsp").forward(request, response);
+            request.getRequestDispatcher("/WEB-INF/jsp/alu/lista-asignaturas.jsp").forward(request, response);
            
         
     }

@@ -23,7 +23,7 @@ public class CentroEducativoService {
 	private static Gson gson = new Gson();
 	
 	
-
+	private String cookieSession;
 	
 	public String login(String dni, String password) {
 		Client client = ClientBuilder.newClient();
@@ -44,7 +44,7 @@ public class CentroEducativoService {
 			throw new RuntimeException("Error en login CentroEducativo. HTTP " + response.getStatus());
 		}
 		
-
+		this.cookieSession = response.getHeaderString("Set-Cookie");
 		String key = response.readEntity(String.class);
 		client.close();
 		return key;
@@ -55,8 +55,8 @@ public class CentroEducativoService {
         WebTarget target = client.target(BASE_URL).path("/alumnos/"+dni+"/asignaturas").queryParam("key", key);
         
         // Hacemos un GET solicitando application/json [6]
-        Response apiResponse = target.request(MediaType.APPLICATION_JSON).get();
-
+        Response apiResponse = target.request(MediaType.APPLICATION_JSON).header("Cookie", cookieSession).get();
+        
 		if (apiResponse.getStatus() != 200) {
 		    String error = apiResponse.readEntity(String.class);
 		    System.out.println("ERROR API: " + error);
@@ -76,6 +76,13 @@ public class CentroEducativoService {
         // Cerramos el cliente Jersey por limpieza
         client.close();
         return listaAsignaturas;
+	}
+	
+	public String getCookie() {
+		return cookieSession;
+	}
+	public void setCookie(String cookie) {
+		this.cookieSession = cookie;
 	}
 	
 	
