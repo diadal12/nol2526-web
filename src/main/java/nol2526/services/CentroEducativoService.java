@@ -64,7 +64,6 @@ public class CentroEducativoService {
 	
 	public List<Map<String,String>> getAsignaturasAlumno(String key, String dni){
 		
-		Client client = ClientBuilder.newClient();
         WebTarget target = client.target(BASE_URL).path("/alumnos/"+dni+"/asignaturas").queryParam("key", key);
         
         // Hacemos un GET solicitando application/json [6]
@@ -92,6 +91,31 @@ public class CentroEducativoService {
         
         // Cerramos el cliente Jersey por limpieza
         return listaAsignaturasConNotas;
+	}
+	
+	public Asignatura getAsignatura(String key, String acr) {
+		
+		WebTarget target = client.target(BASE_URL).path("/asignaturas/"+acr).queryParam("key", key);
+        
+        // Hacemos un GET solicitando application/json [6]
+        Response apiResponse = target.request(MediaType.APPLICATION_JSON).get();
+        
+		if (apiResponse.getStatus() != 200) {
+		    String error = apiResponse.readEntity(String.class);
+		    System.out.println("ERROR API: " + error);
+		    throw new RuntimeException("Error en API CentroEducativo");
+		}
+
+         
+            // Extraemos el JSON devuelto en formato de texto
+            String jsonResult = apiResponse.readEntity(String.class);
+            System.out.println(jsonResult);
+            // Como recibimos una lista de asignaturas, usamos TypeToken de Gson
+            Type listType = new TypeToken<Asignatura>(){}.getType();
+            Asignatura asig = new Gson().fromJson(jsonResult, listType);
+ 
+
+            return asig;
 	}
 	
 	public void close() {

@@ -16,20 +16,11 @@
                 <div class="icon-box bg-primary-subtle text-primary rounded p-2 me-3">
                     <i class="bi bi-book"></i>
                 </div>
-                
-                <%-- 3. JSTL 'choose' sustituye a tu if/else del rol --%>
-                <c:choose>
-                    <c:when test="${rolActual == 'alu'}">
-                        <a href="detalle?asig=${item.asignatura}" class="text-decoration-none fw-semibold text-dark fs-5">
+
+                <a href="detalle?asig=${item.asignatura}" class="text-decoration-none fw-semibold text-dark fs-5">
                             ${item.asignatura}
-                        </a>
-                    </c:when>
-                    <c:otherwise>
-                        <a href="alumnos?asig=${item.asignatura}" class="text-decoration-none fw-semibold text-dark fs-5">
-                            ${item.asignatura}
-                        </a>
-                    </c:otherwise>
-                </c:choose>
+                </a>
+
             </div>
 
             <div class="text-end">

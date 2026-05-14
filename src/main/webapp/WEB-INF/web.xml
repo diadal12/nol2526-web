@@ -30,6 +30,11 @@
 		<servlet-name>prueba2</servlet-name>
 		<servlet-class>nol2526.servlets.alumno.prueba2</servlet-class>
 	</servlet>
+	
+	<servlet>
+		<servlet-name>detallesAsigAlu</servlet-name>
+		<servlet-class>nol2526.servlets.alumno.AsignaturaServlet</servlet-class>
+	</servlet>
 <!-- Mapeado de servlets -->
 	<servlet-mapping>
 		<servlet-name>Acceso</servlet-name>
@@ -50,6 +55,12 @@
 		<servlet-name>prueba2</servlet-name>
 		<url-pattern>/alumno/prueba2</url-pattern>
 	</servlet-mapping>
+	
+	<servlet-mapping>
+		<servlet-name>detallesAsigAlu</servlet-name>
+		<url-pattern>/alumno/detalle</url-pattern>
+	</servlet-mapping>
+	
   
   
   <!-- Definicion de Filtros -->
