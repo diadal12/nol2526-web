@@ -2,11 +2,11 @@ package nol2526.model;
 
 public class Asignatura {
 	
-	private String acronimo;
-	private float creditos;
+	public String acronimo;
+	public float creditos;
 	private String cuatrimestre;
 	private int curso;
-	private String nombre;
+	public String nombre;
 	
 	public String getAcronimo() {
 		return acronimo;
