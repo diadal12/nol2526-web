@@ -6,6 +6,7 @@ import java.net.CookieManager;
 import java.net.CookiePolicy;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
@@ -54,7 +55,6 @@ public class CentroEducativoService {
 		Response response = target.request(MediaType.TEXT_PLAIN).post(Entity.entity(jsonBody, MediaType.APPLICATION_JSON));
 		
 		if(response.getStatus() != 200) {
-			client.close();
 			throw new RuntimeException("Error en login CentroEducativo. HTTP " + response.getStatus());
 		}
 		
@@ -62,9 +62,9 @@ public class CentroEducativoService {
 		return key;
 	}
 	
-	public List<Asignatura> getAsignaturasAlumno(String key, String dni){
+	public List<Map<String,String>> getAsignaturasAlumno(String key, String dni){
 		
-        Client client = ClientBuilder.newClient();
+		Client client = ClientBuilder.newClient();
         WebTarget target = client.target(BASE_URL).path("/alumnos/"+dni+"/asignaturas").queryParam("key", key);
         
         // Hacemos un GET solicitando application/json [6]
@@ -73,21 +73,25 @@ public class CentroEducativoService {
 		if (apiResponse.getStatus() != 200) {
 		    String error = apiResponse.readEntity(String.class);
 		    System.out.println("ERROR API: " + error);
-		    client.close();
 		    throw new RuntimeException("Error en API CentroEducativo");
 		}
 
          
             // Extraemos el JSON devuelto en formato de texto
             String jsonResult = apiResponse.readEntity(String.class);
-
+            System.out.println(jsonResult);
             // Como recibimos una lista de asignaturas, usamos TypeToken de Gson
-            Type listType = new TypeToken<List<Asignatura>>(){}.getType();
-            List<Asignatura> listaAsignaturas = gson.fromJson(jsonResult, listType);
+            Type listType = new TypeToken<List<Map<String,String>>>(){}.getType();
+            List<Map<String, String>> listaAsignaturasConNotas= new Gson().fromJson(jsonResult, listType);
+           // List<Asignatura> listaAsignaturas = gson.fromJson(jsonResult, listType);
+            
+
+            //Map<String, String> resultado = new Gson().fromJson(jsonResult, new TypeToken<Map<String, String>>(){}.getType());
+
 
         
         // Cerramos el cliente Jersey por limpieza
-        return listaAsignaturas;
+        return listaAsignaturasConNotas;
 	}
 	
 	public void close() {

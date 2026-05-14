@@ -9,6 +9,9 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.util.List;
+import java.util.Map;
+
+import com.google.gson.Gson;
 
 import nol2526.servlets.*;
 /**
@@ -33,9 +36,11 @@ public class prueba2 extends BaseServlet {
 		String key= getKey(request);
 		CentroEducativoService service = getService(request);
 		
-		List<Asignatura> asigs = service.getAsignaturasAlumno(key, getRemoteUser(request));
-		
-		response.getWriter().append(asigs.toString());
+		//Map<String,String> asigs = service.getAsignaturasAlumno(key, getRemoteUser(request));
+		List<Map<String, String>> asigs = service.getAsignaturasAlumno(key, getRemoteUser(request));
+
+		Gson gson = new Gson();
+		response.getWriter().append(gson.toJson(asigs));
 	}
 
 	/**

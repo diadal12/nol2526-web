@@ -17,6 +17,7 @@ import nol2526.servlets.BaseServlet;
 import java.io.IOException;
 import java.lang.reflect.Type;
 import java.util.List;
+import java.util.Map;
 import java.util.ArrayList;
 
 public class asignaturasAlumno extends BaseServlet {
@@ -39,7 +40,7 @@ public class asignaturasAlumno extends BaseServlet {
         
         // 3. Petición a CentroEducativo usando JERSEY
         // La URL debe incluir el key en el query string independientemente del método [5]
-        List<Asignatura> listaAsignaturas = service.getAsignaturasAlumno(key, dni);
+        List<Map<String,String>> listaAsignaturas = service.getAsignaturasAlumno(key, dni);
             // 5. Enviar los datos a la Vista
             request.setAttribute("asignaturas", listaAsignaturas);
             request.getRequestDispatcher("/WEB-INF/jsp/alu/lista-asignaturas.jsp").forward(request, response);
