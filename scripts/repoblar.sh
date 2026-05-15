@@ -32,19 +32,19 @@ echo "---------------------------------------------------------"
 echo "Añadiendo nuevos perfiles de estudiantes..."
 
 # Alumno 1 (Ejemplo del documento)
-curl -s --data '{"apellidos": "Wick", "dni": "33445566X", "nombre": "John", "password": "123"}' \
+curl -s --data '{"apellidos": "Wick", "dni": "33445566X", "nombre": "John", "password": "pas1"}' \
     -X POST -H "content-type: application/json" \
     "$URL_BASE/alumnos?key=$KEY" -c cucu -b cucu > /dev/null
 echo "   - John Wick (33445566X) añadido."
 
 # Alumna 2 (Para probar casos de listas más largas)
-curl -s --data '{"apellidos": "Connor", "dni": "11223344Y", "nombre": "Sarah", "password": "123"}' \
+curl -s --data '{"apellidos": "Connor", "dni": "11223344Y", "nombre": "Sarah", "password": "pas2"}' \
     -X POST -H "content-type: application/json" \
     "$URL_BASE/alumnos?key=$KEY" -c cucu -b cucu > /dev/null
 echo "   - Sarah Connor (11223344Y) añadida."
 
 # Alumno 3 (Para probar casos límite sin asignaturas iniciales)
-curl -s --data '{"apellidos": "Matrix", "dni": "55667788Z", "nombre": "Neo", "password": "123"}' \
+curl -s --data '{"apellidos": "Matrix", "dni": "55667788Z", "nombre": "Neo", "password": "pas3"}' \
     -X POST -H "content-type: application/json" \
     "$URL_BASE/alumnos?key=$KEY" -c cucu -b cucu > /dev/null
 echo "   - Neo Matrix (55667788Z) añadido."
@@ -112,15 +112,15 @@ echo "   - Asignaturas ISW, BDW y SSW creadas."
 
 # 2. Crear los 3 Profesores
 curl -s -X POST -H "content-type: application/json" \
--d '{"apellidos": "López", "dni": "99887766P", "nombre": "Carlos", "password": "123"}' \
+-d '{"apellidos": "López", "dni": "99887766P", "nombre": "Carlos", "password": "pas1"}' \
 "$URL_BASE/profesores?key=$KEY" -c cucu -b cucu > /dev/null
 
 curl -s -X POST -H "content-type: application/json" \
--d '{"apellidos": "Martínez", "dni": "88776655M", "nombre": "Ana", "password": "123"}' \
+-d '{"apellidos": "Martínez", "dni": "88776655M", "nombre": "Ana", "password": "pas2"}' \
 "$URL_BASE/profesores?key=$KEY" -c cucu -b cucu > /dev/null
 
 curl -s -X POST -H "content-type: application/json" \
--d '{"apellidos": "Gómez", "dni": "77665544G", "nombre": "David", "password": "123"}' \
+-d '{"apellidos": "Gómez", "dni": "77665544G", "nombre": "David", "password": "pas3"}' \
 "$URL_BASE/profesores?key=$KEY" -c cucu -b cucu > /dev/null
 echo "   - 3 Profesores creados (Carlos, Ana, David)."
 

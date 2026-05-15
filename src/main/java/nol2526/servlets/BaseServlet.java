@@ -39,25 +39,36 @@ public abstract class BaseServlet extends HttpServlet {
     // (hablo de password = 123456, sino que deberemos acceder mediante un hash.
     
     
-    // Alumnos por defecto en la BD (Contraseña: 123456)
+    // Alumnos por defecto en la BD (Password: 123456)
     users.put("12345678W", "123456"); // Pepe Garcia
     users.put("23456387R", "123456"); // Maria Fernandez
     users.put("34567891F", "123456"); // Miguel Hernandez
     users.put("93847525G", "123456"); // Laura Benitez
     users.put("37264096W", "123456"); // Minerva Alonso
     
-    // Profesores por defecto en la BD (Contraseña: 123456)
+    // Alumnos creados en el script repoblar.sh (Password: pas{++1})
+    users.put("33445566X", "pas1"); // John
+    users.put("11223344Y", "pas2"); // Sarah
+    users.put("55667788Z", "pas3"); // Neo
+    
+    // Profesores por defecto en la BD (Password: 123456)
     users.put("23456733H", "123456"); // Ramón Garcia
     users.put("10293756L", "123456"); // Pedro Valderas
     users.put("06374291A", "123456"); // Manoli Albert
     users.put("65748923M", "123456"); // Joan Fons
     
+    // Profesores creados en el script repoblar.sh (Password: pas{++1})
+    users.put("99887766P", "pas1");
+    users.put("88776655M", "pas2");
+    users.put("77665544G", "pas3");
+    
     
     // Cuenta de Administrador
     users.put("111111111", "654321"); 
     
-    // --- ACTUALIZAR CURL E INSERTAR AQUI LOS 3 ALUMNOS Y 3 PROFES INSERTADOS ---
-    // Ejemplo: users.put("33445566X", "cuidadin"); 
+    
+    
+    
     }
     
     protected HttpSession getSession(HttpServletRequest req) {
