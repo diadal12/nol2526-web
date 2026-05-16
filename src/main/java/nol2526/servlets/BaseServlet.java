@@ -50,6 +50,8 @@ public abstract class BaseServlet extends HttpServlet {
     users.put("33445566X", "pas1"); // John
     users.put("11223344Y", "pas2"); // Sarah
     users.put("55667788Z", "pas3"); // Neo
+    // Alumno sin asignaturas
+    users.put("44556677W", "pas4"); 
     
     // Profesores por defecto en la BD (Password: 123456)
     users.put("23456733H", "123456"); // Ramón Garcia
@@ -61,6 +63,8 @@ public abstract class BaseServlet extends HttpServlet {
     users.put("99887766P", "pas1");
     users.put("88776655M", "pas2");
     users.put("77665544G", "pas3");
+    // Profesor sin asignaturas
+    users.put("99887766K", "pas4"); 
     
     
     // Cuenta de Administrador

@@ -12,12 +12,13 @@
 	<user username="93847525G" password="123456" roles="rolalu"/>
 	<user username="37264096W" password="123456" roles="rolalu"/>
 	
-<!-- Acceso alumno (creados con repolar.sh) -->
+<!-- Acceso alumno (creados con repolar.sh) (el ultimo tiene 0 asig)-->
 	
 	<user username="33445566X" password="pas1" roles="rolalu"/>
 	<user username="11223344Y" password="pas2" roles="rolalu"/>
 	<user username="55667788Z" password="pas3" roles="rolalu"/>
-
+	<user username="44556677W" password="pas4" roles="rolalu"/>
+	
 <!-- Acceso profesor -->
 	<role rolename="rolpro"/>
 	
@@ -26,11 +27,13 @@
 	<user username="06374291A" password="123456" roles="rolpro"/>
 	<user username="65748923M" password="123456" roles="rolpro"/>
 
-<!-- Acceso profesor (creados con repolar.sh) -->
+<!-- Acceso profesor (creados con repolar.sh) (el ultimo tiene 0 asig)-->
 
 	<user username="99887766P" password="pas1" roles="rolpro"/>
 	<user username="88776655M" password="pas2" roles="rolpro"/>
 	<user username="77665544G" password="pas3" roles="rolpro"/>
+	<user username="99887766K" password="pas4" roles="rolpro"/>
+
 		
 </tomcat-users>
 

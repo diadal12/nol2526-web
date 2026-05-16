@@ -49,6 +49,12 @@ curl -s --data '{"apellidos": "Matrix", "dni": "55667788Z", "nombre": "Neo", "pa
     "$URL_BASE/alumnos?key=$KEY" -c cucu -b cucu > /dev/null
 echo "   - Neo Matrix (55667788Z) añadido."
 
+# Alumno 4 (Caso límite: 0 asignaturas)
+curl -s --data '{"apellidos": "Wayne", "dni": "44556677W", "nombre": "Bruce", "password": "pas4"}' \
+    -X POST -H "content-type: application/json" \
+    "$URL_BASE/alumnos?key=$KEY" -c cucu -b cucu > /dev/null
+echo "   - Bruce Wayne (44556677W) añadido (Sin asignaturas)."
+
 echo "---------------------------------------------------------"
 
 # ---------------------------------------------------------
@@ -86,7 +92,7 @@ curl -s -X POST -H "content-type: application/json" \
 "$URL_BASE/asignaturas?key=$KEY" -c cucu -b cucu 
 echo "   - Asignaturas ISW, BDW y SSW creadas."
 
-# 2. Crear los 3 Profesores
+# 2. Crear los 4 Profesores
 curl -s -X POST -H "content-type: application/json" \
 -d '{"apellidos": "López", "dni": "99887766P", "nombre": "Carlos", "password": "pas1"}' \
 "$URL_BASE/profesores?key=$KEY" -c cucu -b cucu 
@@ -98,7 +104,14 @@ curl -s -X POST -H "content-type: application/json" \
 curl -s -X POST -H "content-type: application/json" \
 -d '{"apellidos": "Gómez", "dni": "77665544G", "nombre": "David", "password": "pas3"}' \
 "$URL_BASE/profesores?key=$KEY" -c cucu -b cucu
-echo "   - 3 Profesores creados (Carlos, Ana, David)."
+
+# Profesor 4 (Caso límite: 0 asignaturas)
+curl -s --data '{"apellidos": "Kent", "dni": "99887766K", "nombre": "Clark", "password": "pas4"}' \
+    -X POST -H "content-type: application/json" \
+    "$URL_BASE/profesores?key=$KEY" -c cucu -b cucu > /dev/null
+echo "   - Profesor Clark Kent (99887766K) añadido (Sin asignaturas)."
+
+echo "   - 4 Profesores creados (Carlos, Ana, David, Clark)."
 
 ### 3. Vincular los profesores a las asignaturas que impartirán
 curl -s -X POST -H "content-type: application/json" -d '99887766P' "$URL_BASE/asignaturas/ISW/profesores?key=$KEY" -c cucu -b cucu
