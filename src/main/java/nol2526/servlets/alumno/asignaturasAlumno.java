@@ -32,7 +32,7 @@ public class asignaturasAlumno extends BaseServlet {
             return;
         }
 
-        // 2. Obtenemos el DNI y la llave de sesión usando vuestro BaseServlet
+        // 2. Obtenemos el DNI y la llave de sesión usando nuestro BaseServlet
         String dni = getRemoteUser(request);
         String key = getKey(request);
         CentroEducativoService service = getService(request);
@@ -41,9 +41,10 @@ public class asignaturasAlumno extends BaseServlet {
         // 3. Petición a CentroEducativo usando JERSEY
         // La URL debe incluir el key en el query string independientemente del método [5]
         List<Map<String,String>> listaAsignaturas = service.getAsignaturasAlumno(key, dni);
-            // 5. Enviar los datos a la Vista
-            request.setAttribute("asignaturas", listaAsignaturas);
-            request.getRequestDispatcher("/WEB-INF/jsp/alu/lista-asignaturas.jsp").forward(request, response);
+        
+        // 5. Enviar los datos a la Vista
+        request.setAttribute("asignaturas", listaAsignaturas);
+        request.getRequestDispatcher("/WEB-INF/jsp/alu/lista-asignaturas.jsp").forward(request, response);
            
         
     }

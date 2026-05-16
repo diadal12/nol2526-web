@@ -19,6 +19,7 @@ import jakarta.ws.rs.client.WebTarget;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
 import nol2526.dto.Usuario;
+import nol2526.model.Alumno;
 import nol2526.model.Asignatura;
 public class CentroEducativoService {
 
@@ -66,7 +67,7 @@ public class CentroEducativoService {
 		
         WebTarget target = client.target(BASE_URL).path("/alumnos/"+dni+"/asignaturas").queryParam("key", key);
         
-        // Hacemos un GET solicitando application/json [6]
+        // Hacemos un GET solicitando application/json
         Response apiResponse = target.request(MediaType.APPLICATION_JSON).get();
         
 		if (apiResponse.getStatus() != 200) {
@@ -79,17 +80,11 @@ public class CentroEducativoService {
             // Extraemos el JSON devuelto en formato de texto
             String jsonResult = apiResponse.readEntity(String.class);
             System.out.println(jsonResult);
-            // Como recibimos una lista de asignaturas, usamos TypeToken de Gson
+            
+            // Usamos TypeToken de Gson para transformar el Json en un List<Map<String,String>>
             Type listType = new TypeToken<List<Map<String,String>>>(){}.getType();
             List<Map<String, String>> listaAsignaturasConNotas= new Gson().fromJson(jsonResult, listType);
-           // List<Asignatura> listaAsignaturas = gson.fromJson(jsonResult, listType);
-            
 
-            //Map<String, String> resultado = new Gson().fromJson(jsonResult, new TypeToken<Map<String, String>>(){}.getType());
-
-
-        
-        // Cerramos el cliente Jersey por limpieza
         return listaAsignaturasConNotas;
 	}
 	
@@ -97,7 +92,7 @@ public class CentroEducativoService {
 		
 		WebTarget target = client.target(BASE_URL).path("/asignaturas/"+acr).queryParam("key", key);
         
-        // Hacemos un GET solicitando application/json [6]
+        // Hacemos un GET solicitando application/json
         Response apiResponse = target.request(MediaType.APPLICATION_JSON).get();
         
 		if (apiResponse.getStatus() != 200) {
@@ -110,12 +105,37 @@ public class CentroEducativoService {
             // Extraemos el JSON devuelto en formato de texto
             String jsonResult = apiResponse.readEntity(String.class);
             System.out.println(jsonResult);
-            // Como recibimos una lista de asignaturas, usamos TypeToken de Gson
+            
+            // Usamos TypeToken de Gson para transformar el Json en una Asignatura
             Type listType = new TypeToken<Asignatura>(){}.getType();
             Asignatura asig = new Gson().fromJson(jsonResult, listType);
  
 
             return asig;
+	}
+	
+	public Alumno getAlumno(String key, String dni) {
+		
+		WebTarget target = client.target(BASE_URL).path("/alumnos/"+dni).queryParam("key", key);
+		
+		// Hacemos un GET solicitando application/json
+		Response apiResponse = target.request(MediaType.APPLICATION_JSON).get();
+		
+		if (apiResponse.getStatus() != 200) {
+		    String error = apiResponse.readEntity(String.class);
+		    System.out.println("ERROR API: " + error);
+		    throw new RuntimeException("Error en API CentroEducativo");
+		}
+		
+		// Extraemos el JSON devuelto en formato de texto
+        String jsonResult = apiResponse.readEntity(String.class);
+        System.out.println(jsonResult);
+        
+        // Usamos TypeToken de Gson para transformar el Json en un Alumno
+        Type listType = new TypeToken<Alumno>(){}.getType();
+        Alumno alu = new Gson().fromJson(jsonResult, listType);
+        
+        return alu;
 	}
 	
 	public void close() {

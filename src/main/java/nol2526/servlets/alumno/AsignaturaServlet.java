@@ -28,22 +28,29 @@ public class AsignaturaServlet extends BaseServlet {
 	 * @see HttpServlet#doGet(HttpServletRequest request, HttpServletResponse response)
 	 */
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+		
 		String key = getKey(request);
 		String acr = request.getParameter("asig");
 		String dni = getRemoteUser(request);
 		CentroEducativoService service = getService(request);
+		
 		boolean estaMatriculado = false;
+		
 		List<Map<String,String>> asigsAlumno = service.getAsignaturasAlumno(key, dni);
 		for(Map<String,String> asig : asigsAlumno) {
 			if(asig.get("asignatura").equals(acr)) {
 				estaMatriculado = true;
+				request.setAttribute("nota", asig.get("nota"));
 				break;
 			}
 		}
+		
 		if(!estaMatriculado) {
 			throw new RuntimeException("Acceso denegado: No estás matricualdo en esta asignatura");
 		}
+		
 		Asignatura asig = service.getAsignatura(key, acr);
+		
 		request.setAttribute("asignatura", asig);
 		request.getRequestDispatcher("/WEB-INF/jsp/alu/detalle-asignatura-alu.jsp").forward(request, response);
 	}

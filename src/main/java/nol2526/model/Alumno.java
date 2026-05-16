@@ -31,6 +31,11 @@ public class Alumno {
 	public void setPassword(String password) {
 		this.password = password;
 	}
+	@Override
+	public String toString() {
+		return "Alumno [apellidos=" + apellidos + ", dni=" + dni + ", nombre=" + nombre + ", password=" + password
+				+ "]";
+	}
 	
 	
 }
