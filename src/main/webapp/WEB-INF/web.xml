@@ -27,9 +27,15 @@
 	</servlet>
 	
 	<servlet>
+		<servlet-name>certificadoAlumno</servlet-name>
+		<servlet-class>nol2526.servlets.alumno.certificadoServlet</servlet-class>
+	</servlet>
+	
+	<servlet>
 		<servlet-name>logout</servlet-name>
 		<servlet-class>nol2526.servlets.LogoutServlet</servlet-class>
 	</servlet>
+	
 <!-- Mapeado de servlets -->
   
   	<servlet-mapping>
@@ -45,6 +51,11 @@
 	<servlet-mapping>
 		<servlet-name>detallesAsigAlu</servlet-name>
 		<url-pattern>/alumno/detalle</url-pattern>
+	</servlet-mapping>
+	
+	<servlet-mapping>
+		<servlet-name>certificadoAlumno</servlet-name>
+		<url-pattern>/alumno/certificado</url-pattern>
 	</servlet-mapping>
 	
   	<servlet-mapping>

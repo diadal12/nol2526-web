@@ -46,7 +46,7 @@
             <img src="https://via.placeholder.com/120" alt="Foto de perfil" class="rounded-circle mb-3 shadow-sm" 
                  style="width: 120px; height: 120px; border: 2px solid var(--nol-accent); object-fit: cover;">
             
-            <h5>Perfil del Alumno</h5>
+            <h5>${requestScope.nombre}</h5>
             <p class="nol-card-label">Matriculado</p>
             
             <div class="nol-divider"></div>

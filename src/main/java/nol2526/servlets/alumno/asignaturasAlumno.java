@@ -10,6 +10,8 @@ import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
+
+import nol2526.model.Alumno;
 import nol2526.model.Asignatura;
 import nol2526.services.CentroEducativoService;
 import nol2526.servlets.BaseServlet;
@@ -42,8 +44,12 @@ public class asignaturasAlumno extends BaseServlet {
         // La URL debe incluir el key en el query string independientemente del método [5]
         List<Map<String,String>> listaAsignaturas = service.getAsignaturasAlumno(key, dni);
         
+        Alumno alu = service.getAlumno(key, dni);
+        String nombre = alu.getNombre() + " " + alu.getApellidos(); 
+        
         // 5. Enviar los datos a la Vista
         request.setAttribute("asignaturas", listaAsignaturas);
+        request.setAttribute("nombre", nombre);
         request.getRequestDispatcher("/WEB-INF/jsp/alu/lista-asignaturas.jsp").forward(request, response);
            
         

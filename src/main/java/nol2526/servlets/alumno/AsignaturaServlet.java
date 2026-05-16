@@ -40,7 +40,7 @@ public class AsignaturaServlet extends BaseServlet {
 		for(Map<String,String> asig : asigsAlumno) {
 			if(asig.get("asignatura").equals(acr)) {
 				estaMatriculado = true;
-				request.setAttribute("nota", asig.get("nota"));
+				request.setAttribute("nota", Float.parseFloat(asig.get("nota")));
 				break;
 			}
 		}
