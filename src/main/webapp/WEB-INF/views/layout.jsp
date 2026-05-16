@@ -23,7 +23,7 @@
                     <span style="font-family: 'Helvetica Neue', sans-serif; font-size: 0.82rem; color: var(--nol-muted);">
                         <%= session.getAttribute("nombre") %>
                     </span>
-                    <a href="<%= request.getContextPath() %>/logout"
+                    <a href="<%= request.getContextPath() %>/LogoutServlet"
                        class="btn-nol-outline"
                        style="padding: 0.4rem 0.9rem;">
                         Cerrar sesi&oacute;n
