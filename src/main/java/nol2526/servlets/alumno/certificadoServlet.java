@@ -33,12 +33,18 @@ public class certificadoServlet extends BaseServlet {
 		
 		List<Map<String, String>> asigs = service.getAsignaturasAlumno(key, dni);
 		String nombre = alu.getNombre() + " " + alu.getApellidos();
+		String archivoFoto = dni + ".png";
+		
+        if (!FOTOS_DISPONIBLES.contains(archivoFoto)) {
+            archivoFoto = "default.png";
+        }
+		
 		
 		request.setAttribute("nombre", nombre);
 		request.setAttribute("dni", dni);
 		request.setAttribute("asignaturas", asigs);
-		
-		request.getRequestDispatcher("/WEB-INF/jsp/alu/certificado.jsp").forward(request, response);
+		request.setAttribute("foto", archivoFoto);
+		request.getRequestDispatcher("/WEB-INF/jsp/alu/certificadoAlumno.jsp").forward(request, response);
 	}
 
 	/**

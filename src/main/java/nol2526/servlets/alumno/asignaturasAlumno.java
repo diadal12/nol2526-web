@@ -27,11 +27,7 @@ public class asignaturasAlumno extends BaseServlet {
 
 	
 	// Definimos la lista estática con los nombres exactos de los archivos que hay en /nol2526/avatar
-    private static final List<String> FOTOS_DISPONIBLES = Arrays.asList(
-        "06374291A.png", "11223344Y.png", "23456387R.png", 
-        "33445566X.png", "99887766K.png", "10293756L.png", 
-        "12345678W.png", "23456733H.png", "44556677W.png"
-    );
+
     
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) 
@@ -69,6 +65,7 @@ public class asignaturasAlumno extends BaseServlet {
         request.setAttribute("loremIpsum", textoRelleno);
         request.setAttribute("asignaturas", listaAsignaturas);
         request.setAttribute("nombre", nombre);
+        getSession(request).setAttribute("nombre", nombre);
         request.setAttribute("fotoUsuario", archivoFoto); // Guardamos el nombre de la foto en la mochila
         request.getRequestDispatcher("/WEB-INF/jsp/alu/lista-asignaturas.jsp").forward(request, response);
            

@@ -8,7 +8,9 @@ import jakarta.servlet.http.HttpSession;
 import nol2526.services.CentroEducativoService;
 
 import java.io.IOException;
+import java.util.Arrays;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -27,7 +29,11 @@ public abstract class BaseServlet extends HttpServlet {
     /**
      * @see HttpServlet#HttpServlet()
      */
-	
+    protected static final List<String> FOTOS_DISPONIBLES = Arrays.asList(
+            "06374291A.png", "11223344Y.png", "23456387R.png", 
+            "33445566X.png", "99887766K.png", "10293756L.png", 
+            "12345678W.png", "23456733H.png", "44556677W.png"
+        );
 	protected Map<String, String> users = new HashMap<>();
     public BaseServlet() {
         super();

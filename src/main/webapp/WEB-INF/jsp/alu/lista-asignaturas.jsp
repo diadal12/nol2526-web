@@ -1,9 +1,11 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib uri="jakarta.tags.core" prefix="c" %>
-<%@ include file="/WEB-INF/views/layout.jsp" %>
+
+<jsp:include page="/WEB-INF/views/header.jsp" />
+
 <div class="row">
-    
-    <%-- MITAD IZQUIERDA: Lista de asignaturas (7 columnas) --%>
+
+    <!-- MITAD IZQUIERDA -->
     <div class="col-lg-7 col-md-12 mb-4">
         <div class="mb-4">
             <h2 class="nol-title">Mis Asignaturas</h2>
@@ -13,13 +15,16 @@
         <c:if test="${not empty asignaturas}">
             <div class="d-flex flex-column gap-3">
                 <c:forEach var="item" items="${asignaturas}">
-                    <div class="nol-card d-flex justify-content-between align-items-center p-3" style="height: auto;">
-                        
+                    <div class="nol-card d-flex justify-content-between align-items-center p-3">
+
                         <div class="d-flex align-items-center">
-                            <div class="icon-box rounded p-2 me-3" style="background: rgba(45, 125, 210, 0.18); color: var(--nol-accent); display: inline-flex; align-items: center; justify-content: center;">
+                            <div class="icon-box rounded p-2 me-3"
+                                 style="background: rgba(45, 125, 210, 0.18); color: var(--nol-accent);">
                                 <i class="bi bi-book"></i>
                             </div>
-                            <a href="detalle?asig=${item.asignatura}" class="text-decoration-none fw-semibold text-white fs-5">
+
+                            <a href="detalle?asig=${item.asignatura}"
+                               class="text-decoration-none fw-semibold text-white fs-5">
                                 ${item.asignatura}
                             </a>
                         </div>
@@ -36,33 +41,37 @@
 
         <c:if test="${empty asignaturas}">
             <div class="nol-card p-4 text-center">
-                <p class="mb-0 text-white">No tienes asignaturas registradas en este momento.</p>
+                <p class="mb-0 text-white">No tienes asignaturas registradas.</p>
             </div>
         </c:if>
     </div>
 
-    <%-- MITAD DERECHA: Perfil del Alumno (5 columnas) --%>
+    <!-- PERFIL -->
     <div class="col-lg-5 col-md-12">
         <div class="nol-card text-center">
-            <img src="${pageContext.request.contextPath}/avatar/${fotoUsuario}" alt="Foto de ${requestScope.nombre}" class="rounded-circle mb-3 shadow-sm" 
-                 style="width: 120px; height: 120px; border: 2px solid var(--nol-accent); object-fit: cover;">
-            
+
+            <img src="${pageContext.request.contextPath}/avatar/${fotoUsuario}"
+                 class="rounded-circle mb-3 shadow-sm"
+                 style="width: 120px; height: 120px; object-fit: cover;">
+
             <h5>${requestScope.nombre}</h5>
             <p class="nol-card-label">Matriculado</p>
-            
-            <div class="nol-divider"></div>
-            
-            <p class="text-justify">
-                ${loremIpsum}
-            </p>
 
-            <%-- Bloque de acciones --%>
+            <div class="nol-divider"></div>
+
+            <p>${loremIpsum}</p>
+
             <div class="mt-4 d-flex flex-column gap-2">
-                <a href="${pageContext.request.contextPath}/alumno/certificado" class="btn-nol-primary btn-nol-primary-block">
-                    Ver certificado de notas
+                <a href="${pageContext.request.contextPath}/alumno/certificado"
+                	target="_blank"
+                   class="btn-nol-primary btn-nol-primary-block">
+                    Ver certificado
                 </a>
             </div>
         </div>
     </div>
 
 </div>
+
+<jsp:include page="/WEB-INF/views/footer.jsp" />
+``
