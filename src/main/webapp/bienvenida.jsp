@@ -1,5 +1,5 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
-<%@ include file="/WEB-INF/views/layout.jsp" %>
+
 
 <div class="bienvenida-wrap">
     <h1 class="display-4 fw-bold">Bienvenid@ a Notas OnLine</h1>
