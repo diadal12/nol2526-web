@@ -56,10 +56,12 @@
                 ${loremIpsum}
             </p>
 
-            <div class="mt-4">
+            <%-- Bloque de acciones --%>
+            <div class="mt-4 d-flex flex-column gap-2">
                 <a href="${pageContext.request.contextPath}/alumno/certificado" class="btn-nol-primary btn-nol-primary-block">
                     Ver certificado de notas
                 </a>
+                <button class="btn-nol-outline btn-nol-outline-block">Editar Perfil</button>
             </div>
         </div>
     </div>
