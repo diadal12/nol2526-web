@@ -31,7 +31,7 @@
 
     <div class="row align-items-start mb-4">
         <div class="col">
-            <h2 class="mb-1">${requestScope.asignatura.nombre}</h2>
+            <h2 class="mb-1" style="color: #ffffff;">${requestScope.asignatura.nombre}</h2>
             <p class="text-muted mb-0">
                 <span class="badge bg-secondary me-1">
                     ${requestScope.asignatura.acronimo}
@@ -46,7 +46,7 @@
     <div class="row g-3 mb-5">
 
         <%-- Tarjeta: tu calificación --%>
-        <div class="col-sm-6">
+        <div class="col-sm-12">
             <div class="nol-card nol-card-center">
                 <p class="nol-card-label">Tu calificación</p>
                 <c:choose>
@@ -76,24 +76,7 @@
             </div>
         </div>
 
-        <%-- Tarjeta: nota media de la asignatura --%>
-        <div class="col-sm-6">
-            <div class="nol-card nol-card-center">
-                <p class="nol-card-label">Media de la asignatura</p>
-                <c:choose>
-                    <c:when test="${empty requestScope.notaMedia}">
-                        <div class="nol-card-value nol-value-muted">—</div>
-                        <p class="nol-card-sub nol-sub-muted">Sin datos aún</p>
-                    </c:when>
-                    <c:otherwise>
-                        <div class="nol-card-value nol-value-accent">
-                            <fmt:formatNumber value="${requestScope.notaMedia}" maxFractionDigits="1"/>
-                        </div>
-                        <p class="nol-card-sub nol-sub-muted">Sobre 10 puntos</p>
-                    </c:otherwise>
-                </c:choose>
-            </div>
-        </div>
+
 
     </div>
 
