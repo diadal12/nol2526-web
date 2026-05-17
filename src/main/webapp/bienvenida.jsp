@@ -1,12 +1,5 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bienvenid@ — Notas OnLine</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="${pageContext.request.contextPath}/css/nol.css" rel="stylesheet">
+<%@ include file="/WEB-INF/views/layout.jsp" %>
 
 <div class="bienvenida-wrap">
     <h1 class="display-4 fw-bold">Bienvenid@ a Notas OnLine</h1>
