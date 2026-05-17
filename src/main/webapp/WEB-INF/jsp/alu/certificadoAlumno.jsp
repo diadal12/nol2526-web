@@ -171,7 +171,7 @@
                         <c:when test="${empty a['nota']}">
                             Pendiente
                         </c:when>
-                        <c:when test="${a['nota'] >= 5}">
+                        <c:when test="${a['nota'] +0.0 >= 5}">
                             Aprobado
                         </c:when>
                         <c:otherwise>
