@@ -4,7 +4,6 @@ import jakarta.servlet.ServletException;
 
 import nol2526.model.Asignatura;
 import nol2526.services.CentroEducativoService;
-import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -40,7 +39,16 @@ public class AsignaturaServlet extends BaseServlet {
 		for(Map<String,String> asig : asigsAlumno) {
 			if(asig.get("asignatura").equals(acr)) {
 				estaMatriculado = true;
-				request.setAttribute("nota", Float.parseFloat(asig.get("nota")));
+				String notaTexto = asig.get("nota");
+				
+				// Comprobamos si el texto de la nota no es nulo y no está vacío
+				if (notaTexto != null && !notaTexto.trim().isEmpty()) {
+				    // Si tiene nota, la convertimos a Float
+				    request.setAttribute("nota", Float.parseFloat(notaTexto));
+				} else {
+				    // Si no tiene nota, mandamos un texto vacío o null para que el JSP no falle
+				    request.setAttribute("nota", ""); 
+				}
 				break;
 			}
 		}
