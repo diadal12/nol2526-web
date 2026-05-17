@@ -146,10 +146,6 @@
            class="btn-nol-outline">
             ← Volver a mis asignaturas
         </a>
-        <a href="${pageContext.request.contextPath}/alumno/certificado"
-           class="btn-nol-primary">
-            Ver certificado de notas
-        </a>
     </div>
 
 </div>

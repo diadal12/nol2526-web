@@ -57,7 +57,9 @@
             </p>
 
             <div class="mt-4">
-                <button class="btn-nol-outline btn-nol-outline-block">Editar Perfil</button>
+                <a href="${pageContext.request.contextPath}/alumno/certificado" class="btn-nol-primary btn-nol-primary-block">
+                    Ver certificado de notas
+                </a>
             </div>
         </div>
     </div>
