@@ -10,32 +10,33 @@
             <p class="nol-lead">Selecciona una asignatura para gestionar o consultar detalles.</p>
         </div>
 
-        <div class="list-group shadow-sm">
-            <c:forEach var="item" items="${asignaturas}">
-                <div class="list-group-item list-group-item-action d-flex justify-content-between align-items-center p-3" 
-                     style="background: var(--nol-mid); border-color: rgba(45, 125, 210, 0.18);">
-                    
-                    <div class="d-flex align-items-center">
-                        <div class="icon-box rounded p-2 me-3" style="background: rgba(45, 125, 210, 0.18); color: var(--nol-accent);">
-                            <i class="bi bi-book"></i>
+        <c:if test="${not empty asignaturas}">
+            <div class="d-flex flex-column gap-3">
+                <c:forEach var="item" items="${asignaturas}">
+                    <div class="nol-card d-flex justify-content-between align-items-center p-3" style="height: auto;">
+                        
+                        <div class="d-flex align-items-center">
+                            <div class="icon-box rounded p-2 me-3" style="background: rgba(45, 125, 210, 0.18); color: var(--nol-accent); display: inline-flex; align-items: center; justify-content: center;">
+                                <i class="bi bi-book"></i>
+                            </div>
+                            <a href="detalle?asig=${item.asignatura}" class="text-decoration-none fw-semibold text-white fs-5">
+                                ${item.asignatura}
+                            </a>
                         </div>
-                        <a href="detalle?asig=${item.asignatura}" class="text-decoration-none fw-semibold text-white fs-5">
-                            ${item.asignatura}
-                        </a>
-                    </div>
 
-                    <div class="text-end">
-                        <span class="badge badge-nol">
-                            Nota: ${item.nota}
-                        </span>
+                        <div class="text-end">
+                            <span class="badge-nol">
+                                Nota: ${item.nota}
+                            </span>
+                        </div>
                     </div>
-                </div>
-            </c:forEach>
-        </div>
+                </c:forEach>
+            </div>
+        </c:if>
 
         <c:if test="${empty asignaturas}">
-            <div class="alert mt-3" style="background: rgba(45, 125, 210, 0.12); border: 1px solid rgba(45, 125, 210, 0.3); color: #fff;">
-                No tienes asignaturas registradas en este momento.
+            <div class="nol-card p-4 text-center">
+                <p class="mb-0 text-white">No tienes asignaturas registradas en este momento.</p>
             </div>
         </c:if>
     </div>
@@ -43,17 +44,17 @@
     <%-- MITAD DERECHA: Perfil del Alumno (5 columnas) --%>
     <div class="col-lg-5 col-md-12">
         <div class="nol-card text-center">
-           <img src="${pageContext.request.contextPath}/avatar/${fotoUsuario}" alt="Foto de ${requestScope.nombre}" class="rounded-circle mb-3 shadow-sm" 
-     			style="width: 120px; height: 120px; border: 2px solid var(--nol-accent); object-fit: cover;">
+            <img src="${pageContext.request.contextPath}/avatar/${fotoUsuario}" alt="Foto de ${requestScope.nombre}" class="rounded-circle mb-3 shadow-sm" 
+                 style="width: 120px; height: 120px; border: 2px solid var(--nol-accent); object-fit: cover;">
             
             <h5>${requestScope.nombre}</h5>
             <p class="nol-card-label">Matriculado</p>
             
             <div class="nol-divider"></div>
             
-            <p class="text-muted text-start text-justify">
-			    ${loremIpsum}
-			</p>
+            <p class="text-justify">
+                ${loremIpsum}
+            </p>
 
             <div class="mt-4">
                 <button class="btn-nol-outline btn-nol-outline-block">Editar Perfil</button>
