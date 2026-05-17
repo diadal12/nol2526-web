@@ -21,9 +21,18 @@ import java.lang.reflect.Type;
 import java.util.List;
 import java.util.Map;
 import java.util.ArrayList;
+import java.util.Arrays;
 
 public class asignaturasAlumno extends BaseServlet {
 
+	
+	// Definimos la lista estática con los nombres exactos de los archivos que hay en /nol2526/avatar
+    private static final List<String> FOTOS_DISPONIBLES = Arrays.asList(
+        "06374291A.png", "11223344Y.png", "23456387R.png", 
+        "33445566X.png", "99887766K.png", "10293756L.png", 
+        "12345678W.png", "23456733H.png", "44556677W.png"
+    );
+    
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) 
             throws ServletException, IOException {
@@ -47,9 +56,20 @@ public class asignaturasAlumno extends BaseServlet {
         Alumno alu = service.getAlumno(key, dni);
         String nombre = alu.getNombre() + " " + alu.getApellidos(); 
         
+        // 4. Si la lista de fotos reales no contiene la foto de este alumno, usamos la de por defecto
+        
+        String archivoFoto = dni + ".png";
+        if (!FOTOS_DISPONIBLES.contains(archivoFoto)) {
+            archivoFoto = "default.png";
+        }
+        
+        String textoRelleno = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean commodo ligula eget dolor...";
+        
         // 5. Enviar los datos a la Vista
+        request.setAttribute("loremIpsum", textoRelleno);
         request.setAttribute("asignaturas", listaAsignaturas);
         request.setAttribute("nombre", nombre);
+        request.setAttribute("fotoUsuario", archivoFoto); // Guardamos el nombre de la foto en la mochila
         request.getRequestDispatcher("/WEB-INF/jsp/alu/lista-asignaturas.jsp").forward(request, response);
            
         

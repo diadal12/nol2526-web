@@ -143,7 +143,7 @@ echo "   - Alumnos matriculados con éxito."
 #---------------------------------------------------------
 # 6. CALIFICACIONES
 # ---------------------------------------------------------
-# Asignar un 8.5 a John Wick (33445566X) en la asignatura DEW
+# Asignar un 6.5 a Neo Matrix en la asignatura DEW
 
 echo "Iniciando sesión como Profesor Carlos (99887766P) para evaluar ISW..."
 # 1. Hacemos login como el profesor Carlos y guardamos su llave en KEY_PROFE

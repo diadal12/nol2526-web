@@ -43,18 +43,17 @@
     <%-- MITAD DERECHA: Perfil del Alumno (5 columnas) --%>
     <div class="col-lg-5 col-md-12">
         <div class="nol-card text-center">
-            <img src="https://via.placeholder.com/120" alt="Foto de perfil" class="rounded-circle mb-3 shadow-sm" 
-                 style="width: 120px; height: 120px; border: 2px solid var(--nol-accent); object-fit: cover;">
+           <img src="${pageContext.request.contextPath}/avatar/${fotoUsuario}" alt="Foto de ${requestScope.nombre}" class="rounded-circle mb-3 shadow-sm" 
+     			style="width: 120px; height: 120px; border: 2px solid var(--nol-accent); object-fit: cover;">
             
             <h5>${requestScope.nombre}</h5>
             <p class="nol-card-label">Matriculado</p>
             
             <div class="nol-divider"></div>
             
-            <p>
-                "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent id dui lacinia, maximus velit quis, finibus orci. 
-                Sed a vulputate purus. Aliquam in lacus at ex viverra blandit sit amet eget mauris."
-            </p>
+            <p class="text-muted text-start text-justify">
+			    ${loremIpsum}
+			</p>
 
             <div class="mt-4">
                 <button class="btn-nol-outline btn-nol-outline-block">Editar Perfil</button>
