@@ -31,7 +31,6 @@
   </div>
 </div>
 
-<!-- Configuración oculta para JS -->
 <div id="config"
      data-asig="${requestScope.asignatura.acronimo}"
      data-ctx="${pageContext.request.contextPath}"
