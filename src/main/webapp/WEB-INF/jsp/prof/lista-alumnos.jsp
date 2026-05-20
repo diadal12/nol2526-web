@@ -1,3 +1,4 @@
+
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib uri="jakarta.tags.core" prefix="c"%>
 
@@ -54,6 +55,7 @@
   </div>
 </div>
 
+<!-- Configuración oculta para JS -->
 <div id="config"
      data-asig="${requestScope.asignatura.acronimo}"
      data-ctx="${pageContext.request.contextPath}"
@@ -235,3 +237,4 @@
 
 })();
 </script>
+
