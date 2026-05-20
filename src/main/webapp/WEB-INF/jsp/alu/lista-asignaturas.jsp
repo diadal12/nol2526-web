@@ -23,17 +23,36 @@
                                 <i class="bi bi-book"></i>
                             </div>
 
-                            <a href="detalle?asig=${item.asignatura}"
+                            <a href="detalle?asig=${item.key.acronimo}"
                                class="text-decoration-none fw-semibold text-white fs-5">
-                                ${item.asignatura}
+                                ${item.key.acronimo}
                             </a>
                         </div>
 
                         <div class="text-end">
                             <span class="badge-nol">
-                                Nota: ${item.nota}
+                                Nota: ${item.value}
                             </span>
                         </div>
+                        
+                        
+						<div class="dropdown">
+						    <button class="btn btn-sm btn-outline-light dropdown-toggle"
+						            type="button"
+						            data-bs-toggle="dropdown">
+						        Info
+						    </button>
+						
+						    <div class="dropdown-menu p-3 text-white"
+						         style="min-width: 250px; background: #1e1e2f;">
+						
+						        <p><strong>Acrónimo:</strong> ${item.key.acronimo}</p>
+						        <p><strong>Nombre:</strong> ${item.key.nombre}</p>
+						        <p><strong>Créditos:</strong> ${item.key.creditos}</p>
+						        <p><strong>Curso:</strong> ${item.key.curso}</p>
+						    </div>
+						</div>
+                                             
                     </div>
                 </c:forEach>
             </div>

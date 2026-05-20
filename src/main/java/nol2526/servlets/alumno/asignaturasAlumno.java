@@ -22,6 +22,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashMap;
 
 public class asignaturasAlumno extends BaseServlet {
 
@@ -48,7 +49,11 @@ public class asignaturasAlumno extends BaseServlet {
         // 3. Petición a CentroEducativo usando JERSEY
         // La URL debe incluir el key en el query string independientemente del método [5]
         List<Map<String,String>> listaAsignaturas = service.getAsignaturasAlumno(key, dni);
-        
+        Map<Asignatura, String> res = new HashMap<Asignatura, String>();
+        for(Map<String, String> asig : listaAsignaturas ) {
+        	Asignatura acr = service.getAsignatura(key, asig.get("asignatura"));
+        	res.put(acr, asig.get("nota"));
+        }
         Alumno alu = service.getAlumno(key, dni);
         String nombre = alu.getNombre() + " " + alu.getApellidos(); 
         
@@ -63,7 +68,7 @@ public class asignaturasAlumno extends BaseServlet {
         
         // 5. Enviar los datos a la Vista
         request.setAttribute("loremIpsum", textoRelleno);
-        request.setAttribute("asignaturas", listaAsignaturas);
+        request.setAttribute("asignaturas", res);
         request.setAttribute("nombre", nombre);
         getSession(request).setAttribute("nombre", nombre);
         request.setAttribute("fotoUsuario", archivoFoto); // Guardamos el nombre de la foto en la mochila
