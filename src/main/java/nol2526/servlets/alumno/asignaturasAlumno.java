@@ -39,7 +39,11 @@ public class asignaturasAlumno extends BaseServlet {
             response.sendError(HttpServletResponse.SC_FORBIDDEN, "Acceso denegado");
             return;
         }
-
+        // Llamamos al metodo de BaseServlet para que lea el XML y haga el POST. Esto garantiza
+        // que la varaiable key se genere y se guarde 
+        
+        autenticarEnCentroEducativo(request);
+        
         // 2. Obtenemos el DNI y la llave de sesión usando nuestro BaseServlet
         String dni = getRemoteUser(request);
         String key = getKey(request);
