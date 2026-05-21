@@ -1,5 +1,6 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib uri="jakarta.tags.core" prefix="c" %>
+<%@ taglib uri="jakarta.tags.fmt" prefix="fmt" %>
 
 <jsp:include page="/WEB-INF/views/header.jsp" />
 
@@ -22,15 +23,15 @@
                                 <i class="bi bi-book"></i>
                             </div>
 
-                            <a href="detalle?asig=${item.asignatura}"
+                            <a href="${pageContext.request.contextPath}/asignaturaProfesor?asig=${item.key.acronimo}"
                                class="text-decoration-none fw-semibold text-white fs-5">
-                                ${item.asignatura}
+                                ${item.key.nombre} (${item.key.acronimo})
                             </a>
                         </div>
 
                         <div class="text-end">
                             <span class="badge-nol">
-                                Nota: ${item.nota}
+                                Media: <fmt:formatNumber value="${item.value}" maxFractionDigits="2" />
                             </span>
                         </div>
                     </div>

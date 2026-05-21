@@ -43,7 +43,7 @@
     </servlet>
     <servlet-mapping>
         <servlet-name>AsignaturasProfesor</servlet-name>
-        <url-pattern>/asignaturasProfesor</url-pattern>
+        <url-pattern>/profesor/asignaturas</url-pattern>
     </servlet-mapping>
 
     <!-- Mapeo Detalle Asignatura Profesor (Pantalla de calificaciones) -->

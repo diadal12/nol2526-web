@@ -33,13 +33,9 @@ public class ProfesorAlumnosAjaxServlet extends BaseServlet {
         CentroEducativoService service = getService(request);
         
         // SEGURIDAD: Comprobar que el profesor imparte la asignatura
-        boolean imparte = false;
-        List<Map<String,String>> asigsProfesor = service.getAsignaturasProfesor(key, dniProfesor);
-        for(Map<String,String> a : asigsProfesor) {
-            if(a.get("asignatura").equals(acr)) { imparte = true; break; }
-        }
-        if(!imparte) {
-            response.sendError(HttpServletResponse.SC_FORBIDDEN, "Acceso denegado");
+        List<String> asigsProfesor = service.getAsignaturasProfesor(key, dniProfesor);
+        if(!asigsProfesor.contains(acr)) {
+            response.sendError(HttpServletResponse.SC_FORBIDDEN, "Acceso denegado: No impartes esta asignatura");
             return;
         }
 
@@ -58,7 +54,6 @@ public class ProfesorAlumnosAjaxServlet extends BaseServlet {
             if (!FOTOS_DISPONIBLES.contains(archivoFoto)) {
                 archivoFoto = "default.png";
             }
-            item.put("foto", archivoFoto);
             
             // Leer archivo desde la carpeta del proyecto y convertirlo a Base64
             String base64Image = "";

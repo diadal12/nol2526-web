@@ -145,7 +145,7 @@ public class CentroEducativoService {
 	
 	
 	
-	public List<Map<String,String>> getAsignaturasProfesor(String key, String dni){
+	public List<String> getAsignaturasProfesor(String key, String dni){
 		WebTarget target = client.target(BASE_URL).path("/profesores/"+dni+"/asignaturas").queryParam("key", key);
 		
 		Response apiResponse = target.request(MediaType.APPLICATION_JSON).get();
@@ -154,8 +154,21 @@ public class CentroEducativoService {
 		}
 		
 		String jsonResult = apiResponse.readEntity(String.class);
-		Type listType = new TypeToken<List<Map<String,String>>>(){}.getType();
-		return gson.fromJson(jsonResult, listType);
+		List<String> acronimos = new ArrayList<>();
+		try {
+			// Intentamos leerlo como lista de objetos y buscamos la clave correcta
+			Type listMapType = new TypeToken<List<Map<String, Object>>>(){}.getType();
+			List<Map<String, Object>> asigs = gson.fromJson(jsonResult, listMapType);
+			for (Map<String, Object> map : asigs) {
+				if (map.containsKey("acronimo")) acronimos.add(map.get("acronimo").toString());
+				else if (map.containsKey("asignatura")) acronimos.add(map.get("asignatura").toString());
+			}
+		} catch (Exception e) {
+			// Si falla, es porque la API ha devuelto directamente una lista de textos ["ISW", "SSW"]
+			Type listStrType = new TypeToken<List<String>>(){}.getType();
+			acronimos = gson.fromJson(jsonResult, listStrType);
+		}
+		return acronimos;
 	}
 
 	public List<Map<String,String>> getAlumnosAsignatura(String key, String acr){

@@ -27,12 +27,8 @@ public class ProfesorCalificarAjaxServlet extends BaseServlet {
         CentroEducativoService service = getService(request);
 
         // SEGURIDAD: Comprobar que el profesor imparte la asignatura donde intenta calificar
-        boolean imparte = false;
-        List<Map<String,String>> asigsProfesor = service.getAsignaturasProfesor(key, dniProfesor);
-        for(Map<String,String> a : asigsProfesor) {
-            if(a.get("asignatura").equals(acr)) { imparte = true; break; }
-        }
-        if(!imparte) {
+        List<String> asigsProfesor = (List<String>) service.getAsignaturasProfesor(key, dniProfesor);
+        if(!asigsProfesor.contains(acr)){
             response.sendError(HttpServletResponse.SC_FORBIDDEN, "Acceso denegado: No impartes esta asignatura");
             return;
         }

@@ -25,18 +25,14 @@ public class AsignaturaProfesorServlet extends BaseServlet {
         CentroEducativoService service = getService(request);
 
         // SEGURIDAD: Comprobar que el profesor imparte la asignatura solicitada
-        boolean imparte = false;
-        List<Map<String,String>> asigsProfesor = service.getAsignaturasProfesor(key, dni);
-        for(Map<String,String> a : asigsProfesor) {
-            if(a.get("asignatura").equals(acr)) { imparte = true; break; }
-        }
-        if(!imparte) {
+        List<String> asigsProfesor = service.getAsignaturasProfesor(key, dni);
+        if(!asigsProfesor.contains(acr)) {
             response.sendError(HttpServletResponse.SC_FORBIDDEN, "Acceso denegado: No impartes esta asignatura");
             return;
         }
 
         Asignatura asig = service.getAsignatura(key, acr);
         request.setAttribute("asignatura", asig);
-        request.getRequestDispatcher("/WEB-INF/jsp/pro/detalle-asignatura-pro.jsp").forward(request, response);
+        request.getRequestDispatcher("/WEB-INF/jsp/prof/detalle-asignatura-pro.jsp").forward(request, response);
     }
 }

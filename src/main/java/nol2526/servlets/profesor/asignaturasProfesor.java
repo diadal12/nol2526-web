@@ -33,13 +33,13 @@ public class asignaturasProfesor extends BaseServlet {
 		String key = getKey(request);
 		CentroEducativoService service = getService(request);
 		
-		List<Map<String,String>> listaAsignaturas = service.getAsignaturasProfesor(key, dni);
+		List<String> listaAsignaturas = service.getAsignaturasProfesor(key, dni);
 		Map<Asignatura, Float> res = new LinkedHashMap<>();
-		for(Map<String, String> asig : listaAsignaturas) {
-			Asignatura acr = service.getAsignatura(key, asig.get("asignatura"));
+		for(String acrStr : listaAsignaturas) {
+			Asignatura asig = service.getAsignatura(key, acrStr);
 			
 			// Calculamos la nota media de la asignatura
-			List<Map<String,String>> alumnos = service.getAlumnosAsignatura(key, acr.getAcronimo());
+			List<Map<String,String>> alumnos = service.getAlumnosAsignatura(key, acrStr);
 			float suma = 0;
 			int count = 0;
 			for(Map<String,String> aluInfo : alumnos) {
@@ -50,10 +50,10 @@ public class asignaturasProfesor extends BaseServlet {
 				}
 			}
 			float media = (count > 0) ? (suma / count) : 0.0f;
-			res.put(acr, media);
+			res.put(asig, media);
 		}
 		
 		request.setAttribute("asignaturas", res);
-		request.getRequestDispatcher("/WEB-INF/jsp/pro/lista-asignaturas-pro.jsp").forward(request, response);
+		request.getRequestDispatcher("/WEB-INF/jsp/prof/lista-asignaturas.jsp").forward(request, response);
 	}
 }
