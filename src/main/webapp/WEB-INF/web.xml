@@ -36,6 +36,46 @@
 		<servlet-class>nol2526.servlets.LogoutServlet</servlet-class>
 	</servlet>
 	
+	  <!-- Mapeo Asignaturas Profesor (Listado y Medias) -->
+    <servlet>
+        <servlet-name>AsignaturasProfesor</servlet-name>
+        <servlet-class>nol2526.servlets.profesor.asignaturasProfesor</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>AsignaturasProfesor</servlet-name>
+        <url-pattern>/asignaturasProfesor</url-pattern>
+    </servlet-mapping>
+
+    <!-- Mapeo Detalle Asignatura Profesor (Pantalla de calificaciones) -->
+    <servlet>
+        <servlet-name>AsignaturaProfesorServlet</servlet-name>
+        <servlet-class>nol2526.servlets.profesor.AsignaturaProfesorServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>AsignaturaProfesorServlet</servlet-name>
+        <url-pattern>/asignaturaProfesor</url-pattern>
+    </servlet-mapping>
+
+    <!-- Mapeo AJAX para obtener la lista de alumnos JSON -->
+    <servlet>
+        <servlet-name>ProfesorAlumnosAjaxServlet</servlet-name>
+        <servlet-class>nol2526.servlets.profesor.ProfesorAlumnosAjaxServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>ProfesorAlumnosAjaxServlet</servlet-name>
+        <url-pattern>/profesor/alumnosAjax</url-pattern>
+    </servlet-mapping>
+
+    <!-- Mapeo AJAX para calificar JSON -->
+    <servlet>
+        <servlet-name>ProfesorCalificarAjaxServlet</servlet-name>
+        <servlet-class>nol2526.servlets.profesor.ProfesorCalificarAjaxServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>ProfesorCalificarAjaxServlet</servlet-name>
+        <url-pattern>/profesor/calificarAjax</url-pattern>
+    </servlet-mapping>
+
 <!-- Mapeado de servlets -->
   
   	<servlet-mapping>

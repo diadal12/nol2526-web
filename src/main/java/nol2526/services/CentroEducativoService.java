@@ -145,4 +145,38 @@ public class CentroEducativoService {
 	
 	
 	
+	public List<Map<String,String>> getAsignaturasProfesor(String key, String dni){
+		WebTarget target = client.target(BASE_URL).path("/profesores/"+dni+"/asignaturas").queryParam("key", key);
+		
+		Response apiResponse = target.request(MediaType.APPLICATION_JSON).get();
+		if (apiResponse.getStatus() != 200) {
+			throw new RuntimeException("Error en API CentroEducativo (Asignaturas Profe)");
+		}
+		
+		String jsonResult = apiResponse.readEntity(String.class);
+		Type listType = new TypeToken<List<Map<String,String>>>(){}.getType();
+		return gson.fromJson(jsonResult, listType);
+	}
+
+	public List<Map<String,String>> getAlumnosAsignatura(String key, String acr){
+		WebTarget target = client.target(BASE_URL).path("/asignaturas/"+acr+"/alumnos").queryParam("key", key);
+		
+		Response apiResponse = target.request(MediaType.APPLICATION_JSON).get();
+		if (apiResponse.getStatus() != 200) {
+			throw new RuntimeException("Error en API CentroEducativo (Alumnos Asignatura)");
+		}
+		
+		String jsonResult = apiResponse.readEntity(String.class);
+		Type listType = new TypeToken<List<Map<String,String>>>(){}.getType();
+		return gson.fromJson(jsonResult, listType);
+	}
+
+	public void actualizarNota(String key, String dniAlumno, String acr, float nota) {
+		WebTarget target = client.target(BASE_URL).path("/alumnos/"+dniAlumno+"/asignaturas/"+acr).queryParam("key", key);
+		// Como vemos en repoblar.sh, el servidor espera la nota directamente (ej. '6.5')
+		Response apiResponse = target.request().put(Entity.entity(String.valueOf(nota), MediaType.APPLICATION_JSON));
+		if (apiResponse.getStatus() != 200 && apiResponse.getStatus() != 204) {
+			throw new RuntimeException("Error al actualizar la nota HTTP " + apiResponse.getStatus());
+		}
+	}
 }
