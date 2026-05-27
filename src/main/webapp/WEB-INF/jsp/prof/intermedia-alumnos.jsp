@@ -22,7 +22,7 @@
                         <div class="flex-grow-1">
                             <h5 class="mb-1 text-white">${alumno.nombre}</h5>
                             <p class="mb-1 text-white-50 small">DNI: ${alumno.dni} | Nota: <strong class="text-white">${alumno.nota}</strong></p>
-                            <p class="mb-0 text-muted" style="font-size: 0.85rem;">${loremIpsum}</p>
+                            <p class="mb-0 text-white" style="font-size: 0.85rem;">${loremIpsum}</p>
                         </div>
 
                         <!-- El enlace pasa asig (para el Servlet de Calificar) y el index exacto -->
