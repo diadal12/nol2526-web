@@ -13,6 +13,9 @@
     <%-- Guardar la URL original. Al usar form-login, Tomcat hace un FORWARD a esta página, por lo que la URL original está en los atributos de forward --%>
     <%
         String forwardUri = (String) request.getAttribute("jakarta.servlet.forward.request_uri");
+        boolean isProfe = forwardUri != null && forwardUri.contains("/profesor");
+        String rolDisplay = isProfe ? "Profesor/a" : "Alumno/a";
+        
         if (forwardUri != null && !forwardUri.endsWith("/login.jsp") && !forwardUri.endsWith("/login-error.jsp")) {
             String qs = (String) request.getAttribute("jakarta.servlet.forward.query_string");
             String saveUrl = forwardUri + (qs != null && !qs.isEmpty() ? "?" + qs : "");
@@ -49,15 +52,10 @@
             </div>
             <% } %>
 
-            <div class="role-selector">
-                <button type="button" class="role-btn active" id="btn-alu"
-                        onclick="selectRole('alu')">
-                    Alumno/a
-                </button>
-                <button type="button" class="role-btn" id="btn-pro"
-                        onclick="selectRole('pro')">
-                    Profesor/a
-                </button>
+            <div class="role-selector" style="justify-content: center; cursor: default;">
+                <div class="role-btn active" style="pointer-events: none; width: auto; padding: 10px 40px;">
+                    <%= rolDisplay %>
+                </div>
             </div>
 
             <%--
@@ -86,8 +84,6 @@
                        autocomplete="current-password"
                        required>
 
-                <input type="hidden" id="rol-destino" name="rolDestino" value="alu">
-
                 <button type="submit" class="btn-login">Entrar</button>
             </form>
 
@@ -96,13 +92,5 @@
             </a>
         </div>
     </div>
-
-    <script>
-        function selectRole(rol) {
-            document.getElementById('btn-alu').classList.toggle('active', rol === 'alu');
-            document.getElementById('btn-pro').classList.toggle('active', rol === 'pro');
-            document.getElementById('rol-destino').value = rol;
-        }
-    </script>
 </body>
 </html>

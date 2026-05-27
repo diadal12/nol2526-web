@@ -1,34 +1,29 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
-<!DOCTYPE html>
-<html>
-<head>
-    <meta charset="UTF-8">
-    <title>Calificar - Notas OnLine</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/nol.css">
-    <style>
-        /* Ajustes específicos de la vista interactiva */
-        .grading-panel { max-width: 600px; margin: 3rem auto; text-align: center; }
-        .student-nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; }
-        .grade-input {
-            font-size: 3rem; text-align: center; background: transparent; 
-            border: none; border-bottom: 2px solid var(--nol-accent); 
-            color: white; width: 150px; outline: none; transition: border-color 0.3s;
-        }
-        .grade-input:focus { border-color: var(--nol-light); }
-        .toast-save {
-            opacity: 0; transition: opacity 0.3s; color: #4caf87;
-            font-family: 'Helvetica Neue', sans-serif; font-size: 0.85rem; margin-top: 10px;
-        }
-    </style>
-</head>
-<body>
+
+<jsp:include page="/WEB-INF/views/header.jsp" />
+
+<style>
+    /* Ajustes específicos de la vista interactiva */
+    .grading-panel { max-width: 600px; margin: 3rem auto; text-align: center; }
+    .student-nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; }
+    .grade-input {
+        font-size: 3rem; text-align: center; background: transparent; 
+        border: none; border-bottom: 2px solid var(--nol-accent); 
+        color: white; width: 150px; outline: none; transition: border-color 0.3s;
+    }
+    .grade-input:focus { border-color: var(--nol-light); }
+    .toast-save {
+        opacity: 0; transition: opacity 0.3s; color: #4caf87;
+        font-family: 'Helvetica Neue', sans-serif; font-size: 0.85rem; margin-top: 10px;
+    }
+</style>
 
 <div class="container py-4">
-    <nav aria-label="breadcrumb">
+    <nav aria-label="breadcrumb" class="mb-4">
       <ol class="breadcrumb">
         <li class="breadcrumb-item"><a href="${pageContext.request.contextPath}/profesor/asignaturas">Mis Asignaturas</a></li>
-        <li class="breadcrumb-item active" aria-current="page">${asignatura.nombre} (${asignatura.acronimo})</li>
+        <li class="breadcrumb-item"><a href="javascript:history.back()">${asignatura.nombre} (${asignatura.acronimo})</a></li>
+        <li class="breadcrumb-item active" id="bc-alu-nombre" aria-current="page">Cargando...</li>
       </ol>
     </nav>
 
@@ -93,7 +88,14 @@ document.addEventListener("DOMContentLoaded", () => {
             
             if(alumnos.length > 0) {
                 document.getElementById("student-container").style.display = 'block';
-                mostrarAlumno(0);
+                
+                // Extraemos el parámetro index de la URL actual
+                const urlParams = new URLSearchParams(window.location.search);
+                let startIndex = parseInt(urlParams.get("index"));
+                if (isNaN(startIndex) || startIndex < 0 || startIndex >= alumnos.length) {
+                    startIndex = 0;
+                }
+                mostrarAlumno(startIndex);
             } else {
                 document.getElementById("no-students").style.display = 'block';
             }
@@ -108,6 +110,9 @@ document.addEventListener("DOMContentLoaded", () => {
         uiDni.textContent = alu.dni;
         uiNota.value = alu.nota ? alu.nota : "";
         uiFoto.src = alu.foto;
+
+        // Actualizar el breadcrumb con el nombre del alumno actual
+        document.getElementById("bc-alu-nombre").textContent = alu.nombre;
 
         btnPrev.disabled = (idx === 0);
         btnNext.disabled = (idx === alumnos.length - 1);
@@ -137,5 +142,5 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 });
 </script>
-</body>
-</html>
+
+<jsp:include page="/WEB-INF/views/footer.jsp" />
