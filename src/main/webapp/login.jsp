@@ -10,6 +10,16 @@
 </head>
 <body>
 
+    <%-- Guardar la URL original. Al usar form-login, Tomcat hace un FORWARD a esta página, por lo que la URL original está en los atributos de forward --%>
+    <%
+        String forwardUri = (String) request.getAttribute("jakarta.servlet.forward.request_uri");
+        if (forwardUri != null && !forwardUri.endsWith("/login.jsp") && !forwardUri.endsWith("/login-error.jsp")) {
+            String qs = (String) request.getAttribute("jakarta.servlet.forward.query_string");
+            String saveUrl = forwardUri + (qs != null && !qs.isEmpty() ? "?" + qs : "");
+            session.setAttribute("targetUrl", saveUrl);
+        }
+    %>
+
     <div class="brand-panel">
         <div class="brand-logo">Notas<span>.</span>OnLine</div>
         <p class="brand-tagline">Sistema de gestión de calificaciones</p>

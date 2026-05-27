@@ -63,7 +63,7 @@
                 <div id="toast-save" class="toast-save">✓ Nota guardada en el servidor</div>
             </div>
             
-            <p class="mt-4 text-muted" style="font-size: 0.75rem;">
+            <p class="mt-4 text-white" style="font-size: 0.75rem;">
                 * Puedes usar las flechas <kbd>&larr;</kbd> <kbd>&rarr;</kbd> de tu teclado para navegar.
             </p>
         </div>

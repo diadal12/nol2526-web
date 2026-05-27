@@ -46,8 +46,7 @@
                 Si el problema persiste, contacta con el administrador.
             </div>
 
-            <a href="${pageContext.request.contextPath}/login.jsp"
-               class="btn-login">
+            <a href="${not empty sessionScope.targetUrl ? sessionScope.targetUrl : pageContext.request.contextPath.concat('/login.jsp')}" class="btn-nol-primary">
                 Volver a intentarlo
             </a>
 
