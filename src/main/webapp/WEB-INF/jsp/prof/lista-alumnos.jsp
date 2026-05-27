@@ -58,6 +58,7 @@
 <!-- Configuración oculta para JS -->
 <div id="config"
      data-asig="${requestScope.asignatura.acronimo}"
+     data-index="${empty param.index ? '0' : param.index}"
      data-ctx="${pageContext.request.contextPath}"
      hidden></div>
 
@@ -76,9 +77,10 @@
   const cfg  = document.getElementById("config");
   const ctx  = cfg.dataset.ctx;
   const asig = cfg.dataset.asig;
+  const initIndex = parseInt(cfg.dataset.index, 10) || 0;
 
   let alumnos = [];
-  let indice  = 0;
+  let indice  = initIndex;
   let timer   = null;
 
   /* ── Botones ── */
@@ -86,7 +88,7 @@
   document.getElementById("btn-next").addEventListener("click", () => ir(indice + 1));
 
   /* ── Carga inicial ── */
-  fetch(ctx + "/profesor/alumnos?asig=" + encodeURIComponent(asig))
+  fetch(ctx + "/profesor/alumnosAjax?asig=" + encodeURIComponent(asig))
     .then(function(r) {
       if (!r.ok) throw new Error("HTTP " + r.status);
       return r.json();
@@ -94,7 +96,9 @@
     .then(function(data) {
       alumnos = data;
       if (alumnos.length === 0) { mostrarVacio(); return; }
-      indice = 0;
+      if (indice < 0 || indice >= alumnos.length) {
+        indice = 0;
+      }
       actualizarCabecera();
       render();
     })
@@ -237,4 +241,3 @@
 
 })();
 </script>
-

@@ -46,6 +46,16 @@
         <url-pattern>/profesor/asignaturas</url-pattern>
     </servlet-mapping>
 
+    <!-- Mapeo Lista Alumnos Profesor (Intermedia) -->
+    <servlet>
+        <servlet-name>ListaAlumnosProfesorServlet</servlet-name>
+        <servlet-class>nol2526.servlets.profesor.ListaAlumnosProfesorServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>ListaAlumnosProfesorServlet</servlet-name>
+        <url-pattern>/profesor/alumnos</url-pattern>
+    </servlet-mapping>
+
     <!-- Mapeo Detalle Asignatura Profesor (Pantalla de calificaciones) -->
     <servlet>
         <servlet-name>AsignaturaProfesorServlet</servlet-name>

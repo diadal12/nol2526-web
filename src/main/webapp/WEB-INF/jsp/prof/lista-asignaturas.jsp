@@ -23,7 +23,7 @@
                                 <i class="bi bi-book"></i>
                             </div>
 
-                            <a href="${pageContext.request.contextPath}/asignaturaProfesor?asig=${item.key.acronimo}"
+                            <a href="${pageContext.request.contextPath}/profesor/alumnos?acr=${item.key.acronimo}"
                                class="text-decoration-none fw-semibold text-white fs-5">
                                 ${item.key.nombre} (${item.key.acronimo})
                             </a>
