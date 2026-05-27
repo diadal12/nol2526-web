@@ -1,4 +1,3 @@
-
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib uri="jakarta.tags.core" prefix="c"%>
 
@@ -59,7 +58,7 @@
 <div id="config"
      data-asig="${requestScope.asignatura.acronimo}"
      data-ctx="${pageContext.request.contextPath}"
-     hidden></div>
+     style="display:none;"></div>
 
 <style>
   #alumno-card { transition: opacity .2s ease; }
@@ -86,7 +85,7 @@
   document.getElementById("btn-next").addEventListener("click", () => ir(indice + 1));
 
   /* ── Carga inicial ── */
-  fetch(ctx + "/profesor/alumnos?asig=" + encodeURIComponent(asig))
+  fetch(ctx + "/profesor/alumnosAjax?acr=" + encodeURIComponent(asig))
     .then(function(r) {
       if (!r.ok) throw new Error("HTTP " + r.status);
       return r.json();
@@ -110,9 +109,9 @@
   /* ── Render tarjeta ── */
   function render() {
     var a    = alumnos[indice];
-    var nota = (a.nota !== undefined && a.nota !== "") ? a.nota : "";
-    var foto = ctx + "/fotos/" + esc(a.dni) + ".png";
-    var def  = ctx + "/fotos/default.png";
+    var nota = (a.nota !== undefined && a.nota !== null && a.nota !== "") ? a.nota : "";
+    
+    var foto = (a.foto && a.foto !== "") ? a.foto : (ctx + "/avatar/default.png");
 
     document.getElementById("alumno-card").classList.remove("cargando");
     document.getElementById("alumno-card").innerHTML =
@@ -121,17 +120,23 @@
 
           /* Foto */
           '<div class="col-md-3 text-center">' +
-            '<img src="' + foto + '" onerror="this.src=\'' + def + '\'" ' +
+            '<img src="' + foto + '" onerror="this.src=\'' + ctx + '/avatar/default.png\'" ' +
                  'alt="Foto de ' + esc(a.nombre) + '" class="foto-alu shadow-sm mb-2">' +
             '<p class="small text-muted mb-0">' + esc(a.dni) + '</p>' +
           '</div>' +
 
-          /* Datos */
+          /* Datos y Redirección */
           '<div class="col-md-5">' +
-            '<h5 class="fw-bold mb-1">' + esc(a.apellidos) + ', ' + esc(a.nombre) + '</h5>' +
-            '<span class="badge bg-primary bg-opacity-10 text-primary">' + esc(asig) + '</span>' +
+            '<h5 class="fw-bold mb-1">' + esc(a.nombre) + '</h5>' +
+            '<span class="badge bg-primary bg-opacity-10 text-primary me-2">' + esc(asig) + '</span>' +
+            '<div class="mt-3">' +
+              /* Enlace que redirige a detalle-alumno enviando el DNI */
+              '<a href="' + ctx + '/profesor/detalle-alumno?dni=' + encodeURIComponent(a.dni) + '" class="btn btn-sm btn-outline-primary shadow-sm">' +
+                '<i class="bi bi-person-badge me-1"></i>Ver detalles' +
+              '</a>' +
+            '</div>' +
           '</div>' +
-
+          
           /* Nota */
           '<div class="col-md-4 text-center">' +
             '<label for="input-nota" class="form-label text-muted small fw-semibold text-uppercase">' +
@@ -150,12 +155,12 @@
         'Alumno ' + (indice + 1) + ' de ' + alumnos.length +
       '</div>';
 
-    /* Listener nota con debounce */
-    var inp = document.getElementById("input-nota");
-    inp.addEventListener("input", function() {
-      clearTimeout(timer);
-      timer = setTimeout(function() { guardar(inp.value); }, 700);
-    });
+      /* Listener nota con debounce */
+      var inp = document.getElementById("input-nota");
+      inp.addEventListener("input", function() {
+        clearTimeout(timer);
+        timer = setTimeout(function() { guardar(inp.value); }, 700);
+      });
 
     actualizarBotones();
     actualizarProgreso();
@@ -171,20 +176,19 @@
     }
     fb.innerHTML = '<span class="text-muted">Guardando\u2026</span>';
 
-    fetch(ctx + "/profesor/actualizaNota", {
+    fetch(ctx + "/profesor/calificarAjax", {
       method : "POST",
-      headers: { "Content-Type": "application/json" },
-      body   : JSON.stringify({ asig: asig, dni: alumnos[indice].dni, nota: String(num) })
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body   : new URLSearchParams({ acr: asig, dni: alumnos[indice].dni, nota: String(num) })
     })
-      .then(function(r) { return r.json(); })
-      .then(function(d) {
-        if (d.ok) {
+      .then(function(r) {
+        if (r.ok) {
           alumnos[indice].nota = String(num);
           actualizarCabecera();
           fb.innerHTML = '<span class="text-success"><i class="bi bi-check-circle me-1"></i>Guardado</span>';
           setTimeout(function() { fb.innerHTML = ""; }, 2200);
         } else {
-          fb.innerHTML = '<span class="text-danger">Error: ' + esc(d.error) + '</span>';
+          fb.innerHTML = '<span class="text-danger">Error al guardar (' + r.status + ')</span>';
         }
       })
       .catch(function() {
@@ -194,9 +198,9 @@
 
   /* ── Helpers UI ── */
   function actualizarCabecera() {
-    var notas = alumnos.map(function(a) { return parseFloat(a.nota); }).filter(function(n) { return !isNaN(n); });
-    var media = notas.length
-      ? (notas.reduce(function(s, n) { return s + n; }, 0) / notas.length).toFixed(2)
+    var staticNotas = alumnos.map(function(a) { return parseFloat(a.nota); }).filter(function(n) { return !isNaN(n); });
+    var media = staticNotas.length
+      ? (staticNotas.reduce(function(s, n) { return s + n; }, 0) / staticNotas.length).toFixed(2)
       : "—";
     document.getElementById("nota-media").textContent = media;
     document.getElementById("contador").textContent =
@@ -209,7 +213,8 @@
   }
 
   function actualizarProgreso() {
-    var pct = alumnos.length > 1 ? Math.round(indice / (alumnos.length - 1) * 100) : 100;
+    var pct = alumnos.length > 1 ?
+      Math.round(indice / (alumnos.length - 1) * 100) : 100;
     document.getElementById("progreso-bar").style.width = pct + "%";
   }
 
@@ -237,4 +242,3 @@
 
 })();
 </script>
-
