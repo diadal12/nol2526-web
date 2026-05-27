@@ -2,9 +2,25 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib uri="jakarta.tags.core" prefix="c"%>
 
+<jsp:include page="/WEB-INF/views/header.jsp" />
+
+<div class="d-flex justify-content-between align-items-center mb-3 mt-2">
+  <!-- BREADCRUMB: Mis Asignaturas / Asignatura / Alumno Actual -->
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb mb-0 fs-5">
+      <li class="breadcrumb-item"><a href="${pageContext.request.contextPath}/profesor/asignaturas" class="text-decoration-none text-muted">Mis Asignaturas</a></li>
+      <li class="breadcrumb-item"><a href="${pageContext.request.contextPath}/profesor/alumnos?acr=${requestScope.asignatura.acronimo}" class="text-decoration-none text-muted">${requestScope.asignatura.nombre}</a></li>
+      <li class="breadcrumb-item active text-white" id="breadcrumb-alumno" aria-current="page">Cargando...</li>
+    </ol>
+  </nav>
+  
+  <a href="${pageContext.request.contextPath}/logout" class="btn btn-outline-danger btn-sm">
+    <i class="bi bi-box-arrow-right"></i> Cerrar sesión
+  </a>
+</div>
+
 <div class="d-flex justify-content-between align-items-center mb-4">
   <div>
-    <h2 class="mb-0">Alumnos de <span class="text-primary">${requestScope.asignatura.nombre}</span></h2>
     <p class="text-muted small mb-0 mt-1">
       Nota media: <strong id="nota-media">—</strong>
       &nbsp;&middot;&nbsp;
@@ -77,7 +93,12 @@
   const cfg  = document.getElementById("config");
   const ctx  = cfg.dataset.ctx;
   const asig = cfg.dataset.asig;
-  const initIndex = parseInt(cfg.dataset.index, 10) || 0;
+
+  // Usamos URLSearchParams para asegurar que agarramos el índice directamente de la URL
+  const urlParams = new URLSearchParams(window.location.search);
+  let urlIdx = parseInt(urlParams.get('index'), 10);
+  let dataIdx = parseInt(cfg.dataset.index, 10);
+  const initIndex = !isNaN(urlIdx) ? urlIdx : (!isNaN(dataIdx) ? dataIdx : 0);
 
   let alumnos = [];
   let indice  = initIndex;
@@ -117,6 +138,9 @@
     var nota = (a.nota !== undefined && a.nota !== "") ? a.nota : "";
     var foto = ctx + "/fotos/" + esc(a.dni) + ".png";
     var def  = ctx + "/fotos/default.png";
+
+    // Actualizar nombre en el Breadcrumb
+    document.getElementById("breadcrumb-alumno").textContent = esc(a.nombre) + " " + esc(a.apellidos);
 
     document.getElementById("alumno-card").classList.remove("cargando");
     document.getElementById("alumno-card").innerHTML =
@@ -241,3 +265,5 @@
 
 })();
 </script>
+
+<jsp:include page="/WEB-INF/views/footer.jsp" />
