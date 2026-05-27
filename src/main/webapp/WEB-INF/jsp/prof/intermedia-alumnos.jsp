@@ -6,7 +6,7 @@
 <div class="row">
     <div class="col-lg-8 col-md-12 mb-4 mx-auto">
         <div class="mb-4">
-            <a href="${pageContext.request.contextPath}/profesor/asignaturas" class="text-decoration-none text-muted mb-2 d-inline-block">&larr; Volver a asignaturas</a>
+            <a href="${pageContext.request.contextPath}/profesor/asignaturas" class="btn-nol-outline mb-3">&larr; Volver a mis asignaturas</a>
             <h2 class="nol-title">Alumnos matriculados en ${acr}</h2>
             <p class="nol-lead">Selecciona un alumno para calificar.</p>
         </div>
